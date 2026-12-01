@@ -475,13 +475,14 @@
    "en": "Running-bond brick screen",
    "tags": [
     "Separación en degradado",
+    "Juntas de mortero",
     "Paramétrica"
    ],
    "file": "library-files/celosia-soga-atl.zip",
    "fileName": "Celosia Soga ATL.gsm",
-   "version": "1.0",
-   "desc_es": "Celosía paramétrica de tabique en soga para ArchiCAD. Cada tabique es una pieza real y la separación entre piezas se abre en degradado, de casi cerrada a muy calada. Eliges medidas del tabique, junta, separación inicial y final, dirección y cuatrapeo; cada hilada ajusta sus piezas para cerrar exacto en los extremos.",
-   "desc_en": "Parametric running-bond brick screen for ArchiCAD. Every brick is a real piece and the spacing opens up as a gradient, from almost closed to very open. Set brick size, joint, start and end spacing, direction and stagger; each course adjusts its pieces to close exactly at the ends.",
+   "version": "1.1",
+   "desc_es": "Celosía paramétrica de tabique en soga para ArchiCAD. Cada tabique es una pieza real y la separación entre piezas se abre en degradado con tres puntos: inicio, mitad y final. Incluye juntas de mortero donde una pieza apoya en la de abajo y rellena las juntas laterales angostas; cada hilada ajusta sus piezas para cerrar exacto en los extremos.",
+   "desc_en": "Parametric running-bond brick screen for ArchiCAD. Every brick is a real piece and the spacing opens up as a three-point gradient: start, middle and end. Includes mortar joints where a brick bears on the one below and fills narrow head joints; each course adjusts its pieces to close exactly at the ends.",
    "specs": [
     [
      "Tabique por defecto",
@@ -489,7 +490,11 @@
     ],
     [
      "Separación",
-     "Degradado configurable (ej. 2 a 14 cm)"
+     "Degradado de 3 puntos (ej. 1 → 4 → 16 cm)"
+    ],
+    [
+     "Mortero",
+     "Asiento solo donde carga; laterales de hasta 2 cm rellenas"
     ],
     [
      "Dirección",
@@ -509,7 +514,7 @@
     ],
     [
      "Versión",
-     "1.0"
+     "1.1"
     ]
    ]
   }
