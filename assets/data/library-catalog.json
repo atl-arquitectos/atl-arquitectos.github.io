@@ -1,461 +1,517 @@
 {
-  "groups": [
+ "groups": [
+  {
+   "id": "arquitectura",
+   "order": 1,
+   "es": "Arquitectura",
+   "en": "Architecture",
+   "categories": [
+    "arquitectura",
+    "estructura"
+   ]
+  },
+  {
+   "id": "interiores",
+   "order": 2,
+   "es": "Interiores y equipamiento",
+   "en": "Interiors & equipment",
+   "categories": [
+    "mobiliario",
+    "cocina",
+    "bano",
+    "equipamiento"
+   ]
+  },
+  {
+   "id": "mep",
+   "order": 3,
+   "es": "MEP (instalaciones)",
+   "en": "MEP (building services)",
+   "categories": [
+    "electrico",
+    "iluminacion",
+    "hvac",
+    "hidrosanitario"
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "id": "arquitectura",
+   "num": "01",
+   "es": "Arquitectura",
+   "en": "Architecture",
+   "subs": [
     {
-      "id": "arquitectura",
-      "order": 1,
-      "es": "Arquitectura",
-      "en": "Architecture",
-      "categories": [
-        "arquitectura",
-        "estructura"
-      ]
+     "id": "puertas",
+     "es": "Puertas",
+     "en": "Doors"
     },
     {
-      "id": "interiores",
-      "order": 2,
-      "es": "Interiores y equipamiento",
-      "en": "Interiors & equipment",
-      "categories": [
-        "mobiliario",
-        "cocina",
-        "bano",
-        "equipamiento"
-      ]
+     "id": "ventanas",
+     "es": "Ventanas",
+     "en": "Windows"
     },
     {
-      "id": "mep",
-      "order": 3,
-      "es": "MEP (instalaciones)",
-      "en": "MEP (building services)",
-      "categories": [
-        "electrico",
-        "iluminacion",
-        "hvac",
-        "hidrosanitario"
-      ]
+     "id": "muros",
+     "es": "Muros",
+     "en": "Walls"
+    },
+    {
+     "id": "pisos",
+     "es": "Pisos",
+     "en": "Floors"
+    },
+    {
+     "id": "plafones",
+     "es": "Plafones",
+     "en": "Ceilings"
+    },
+    {
+     "id": "escaleras",
+     "es": "Escaleras",
+     "en": "Stairs"
+    },
+    {
+     "id": "barandales",
+     "es": "Barandales",
+     "en": "Railings"
+    },
+    {
+     "id": "fachadas",
+     "es": "Fachadas",
+     "en": "Facades"
+    },
+    {
+     "id": "accesorios",
+     "es": "Accesorios",
+     "en": "Accessories"
     }
-  ],
-  "categories": [
+   ]
+  },
+  {
+   "id": "mobiliario",
+   "num": "02",
+   "es": "Mobiliario",
+   "en": "Furniture",
+   "subs": [
     {
-      "id": "arquitectura",
-      "num": "01",
-      "es": "Arquitectura",
-      "en": "Architecture",
-      "subs": [
-        {
-          "id": "puertas",
-          "es": "Puertas",
-          "en": "Doors"
-        },
-        {
-          "id": "ventanas",
-          "es": "Ventanas",
-          "en": "Windows"
-        },
-        {
-          "id": "muros",
-          "es": "Muros",
-          "en": "Walls"
-        },
-        {
-          "id": "pisos",
-          "es": "Pisos",
-          "en": "Floors"
-        },
-        {
-          "id": "plafones",
-          "es": "Plafones",
-          "en": "Ceilings"
-        },
-        {
-          "id": "escaleras",
-          "es": "Escaleras",
-          "en": "Stairs"
-        },
-        {
-          "id": "barandales",
-          "es": "Barandales",
-          "en": "Railings"
-        },
-        {
-          "id": "fachadas",
-          "es": "Fachadas",
-          "en": "Facades"
-        },
-        {
-          "id": "accesorios",
-          "es": "Accesorios",
-          "en": "Accessories"
-        }
-      ]
+     "id": "sala",
+     "es": "Sala",
+     "en": "Living room"
     },
     {
-      "id": "mobiliario",
-      "num": "02",
-      "es": "Mobiliario",
-      "en": "Furniture",
-      "subs": [
-        {
-          "id": "sala",
-          "es": "Sala",
-          "en": "Living room"
-        },
-        {
-          "id": "comedor",
-          "es": "Comedor",
-          "en": "Dining"
-        },
-        {
-          "id": "recamara",
-          "es": "Recámara",
-          "en": "Bedroom"
-        },
-        {
-          "id": "oficina",
-          "es": "Oficina",
-          "en": "Office"
-        },
-        {
-          "id": "exterior",
-          "es": "Exterior",
-          "en": "Outdoor"
-        },
-        {
-          "id": "escolar",
-          "es": "Escolar",
-          "en": "School"
-        }
-      ]
+     "id": "comedor",
+     "es": "Comedor",
+     "en": "Dining"
     },
     {
-      "id": "cocina",
-      "num": "03",
-      "es": "Cocina",
-      "en": "Kitchen",
-      "subs": [
-        {
-          "id": "cocinas",
-          "es": "Cocinas",
-          "en": "Kitchens"
-        },
-        {
-          "id": "tarjas",
-          "es": "Tarjas",
-          "en": "Sinks"
-        },
-        {
-          "id": "campanas",
-          "es": "Campanas",
-          "en": "Range hoods"
-        },
-        {
-          "id": "refrigeradores",
-          "es": "Refrigeradores",
-          "en": "Refrigerators"
-        },
-        {
-          "id": "hornos",
-          "es": "Hornos",
-          "en": "Ovens"
-        },
-        {
-          "id": "accesorios",
-          "es": "Accesorios",
-          "en": "Accessories"
-        }
-      ]
+     "id": "recamara",
+     "es": "Recámara",
+     "en": "Bedroom"
     },
     {
-      "id": "bano",
-      "num": "04",
-      "es": "Baño",
-      "en": "Bathroom",
-      "subs": [
-        {
-          "id": "wc",
-          "es": "WC",
-          "en": "Toilets"
-        },
-        {
-          "id": "lavabos",
-          "es": "Lavabos",
-          "en": "Washbasins"
-        },
-        {
-          "id": "regaderas",
-          "es": "Regaderas",
-          "en": "Showers"
-        },
-        {
-          "id": "accesorios",
-          "es": "Accesorios",
-          "en": "Accessories"
-        },
-        {
-          "id": "muebles",
-          "es": "Muebles",
-          "en": "Furniture"
-        }
-      ]
+     "id": "oficina",
+     "es": "Oficina",
+     "en": "Office"
     },
     {
-      "id": "iluminacion",
-      "num": "05",
-      "es": "Iluminación",
-      "en": "Lighting",
-      "subs": [
-        {
-          "id": "interior",
-          "es": "Interior",
-          "en": "Interior"
-        },
-        {
-          "id": "exterior",
-          "es": "Exterior",
-          "en": "Exterior"
-        },
-        {
-          "id": "decorativa",
-          "es": "Decorativa",
-          "en": "Decorative"
-        },
-        {
-          "id": "emergencia",
-          "es": "Emergencia",
-          "en": "Emergency"
-        },
-        {
-          "id": "industrial",
-          "es": "Industrial",
-          "en": "Industrial"
-        }
-      ]
+     "id": "exterior",
+     "es": "Exterior",
+     "en": "Outdoor"
     },
     {
-      "id": "electrico",
-      "num": "06",
-      "es": "Eléctrico",
-      "en": "Electrical",
-      "subs": [
-        {
-          "id": "contactos",
-          "es": "Contactos",
-          "en": "Outlets"
-        },
-        {
-          "id": "apagadores",
-          "es": "Apagadores",
-          "en": "Switches"
-        },
-        {
-          "id": "tableros",
-          "es": "Tableros",
-          "en": "Panels"
-        },
-        {
-          "id": "charolas",
-          "es": "Charolas",
-          "en": "Cable trays"
-        },
-        {
-          "id": "canalizaciones",
-          "es": "Canalizaciones",
-          "en": "Conduits"
-        }
-      ]
-    },
-    {
-      "id": "hvac",
-      "num": "07",
-      "es": "HVAC",
-      "en": "HVAC",
-      "subs": [
-        {
-          "id": "umas",
-          "es": "UMAs",
-          "en": "Air handling units"
-        },
-        {
-          "id": "minisplit",
-          "es": "Minisplit",
-          "en": "Mini-split"
-        },
-        {
-          "id": "difusores",
-          "es": "Difusores",
-          "en": "Diffusers"
-        },
-        {
-          "id": "rejillas",
-          "es": "Rejillas",
-          "en": "Grilles"
-        },
-        {
-          "id": "extractores",
-          "es": "Extractores",
-          "en": "Exhaust fans"
-        },
-        {
-          "id": "accesorios",
-          "es": "Accesorios",
-          "en": "Accessories"
-        }
-      ]
-    },
-    {
-      "id": "hidrosanitario",
-      "num": "08",
-      "es": "Hidrosanitario",
-      "en": "Plumbing",
-      "subs": [
-        {
-          "id": "tuberias",
-          "es": "Tuberías",
-          "en": "Pipes"
-        },
-        {
-          "id": "valvulas",
-          "es": "Válvulas",
-          "en": "Valves"
-        },
-        {
-          "id": "bombas",
-          "es": "Bombas",
-          "en": "Pumps"
-        },
-        {
-          "id": "coladeras",
-          "es": "Coladeras",
-          "en": "Drains"
-        },
-        {
-          "id": "accesorios",
-          "es": "Accesorios",
-          "en": "Accessories"
-        }
-      ]
-    },
-    {
-      "id": "estructura",
-      "num": "09",
-      "es": "Estructura",
-      "en": "Structure",
-      "subs": [
-        {
-          "id": "columnas",
-          "es": "Columnas",
-          "en": "Columns"
-        },
-        {
-          "id": "vigas",
-          "es": "Vigas",
-          "en": "Beams"
-        },
-        {
-          "id": "perfiles",
-          "es": "Perfiles",
-          "en": "Profiles"
-        },
-        {
-          "id": "conexiones",
-          "es": "Conexiones",
-          "en": "Connections"
-        },
-        {
-          "id": "acero",
-          "es": "Acero",
-          "en": "Steel"
-        }
-      ]
-    },
-    {
-      "id": "equipamiento",
-      "num": "10",
-      "es": "Equipamiento",
-      "en": "Equipment",
-      "subs": [
-        {
-          "id": "industrial",
-          "es": "Industrial",
-          "en": "Industrial"
-        },
-        {
-          "id": "comercial",
-          "es": "Comercial",
-          "en": "Commercial"
-        },
-        {
-          "id": "oficina",
-          "es": "Oficina",
-          "en": "Office"
-        },
-        {
-          "id": "seguridad",
-          "es": "Seguridad",
-          "en": "Security"
-        }
-      ]
+     "id": "escolar",
+     "es": "Escolar",
+     "en": "School"
     }
-  ],
-  "packs": [
+   ]
+  },
+  {
+   "id": "cocina",
+   "num": "03",
+   "es": "Cocina",
+   "en": "Kitchen",
+   "subs": [
     {
-      "id": "pack-01-electrico-basico",
-      "es": "Pack 01 · Eléctrico básico",
-      "en": "Pack 01 · Electrical basics",
-      "price": 0
+     "id": "cocinas",
+     "es": "Cocinas",
+     "en": "Kitchens"
     },
     {
-      "id": "pack-02-electrico-pro",
-      "es": "Pack 02 · Eléctrico Pro",
-      "en": "Pack 02 · Electrical Pro",
-      "price": 5
-    }
-  ],
-  "objects": [
+     "id": "tarjas",
+     "es": "Tarjas",
+     "en": "Sinks"
+    },
     {
-      "id": "centro-de-carga-qo",
-      "cat": "electrico",
-      "sub": "tableros",
-      "pack": "pack-01-electrico-basico",
-      "icon": "panel",
-      "status": "available",
-      "es": "Centro de carga QO",
-      "en": "QO load center",
-      "tags": [
-        "2 a 42 espacios",
-        "MEP conectable"
-      ],
-      "file": "library-files/centro-de-carga-qo-atl.zip",
-      "fileName": "Centro de Carga QO ATL.gsm",
-      "version": "1.0",
-      "desc_es": "Centro de carga paramétrico para ArchiCAD, con salidas MEP para tubería conduit. Un solo objeto cubre desde 2 hasta 42 espacios: eliges número de espacios, serie, montaje, pastilla de cada circuito, cargas y señal de riesgo.",
-      "desc_en": "Parametric load center for ArchiCAD with MEP outlets for conduit. A single object covers 2 to 42 spaces: choose number of spaces, series, mounting, breaker per circuit, loads and hazard sign.",
-      "specs": [
-        [
-          "Modelo de referencia",
-          "Square D QO / Homeline"
-        ],
-        [
-          "Espacios",
-          "2 a 42 circuitos"
-        ],
-        [
-          "Conexión MEP",
-          "Salidas para tubería conduit (1/2\" a 2 1/2\"), máximo espacios + 2, tope 18"
-        ],
-        [
-          "Requiere",
-          "ArchiCAD 29 o posterior · Biblioteca MEP de ArchiCAD"
-        ],
-        [
-          "Formato",
-          "GSM (objeto GDL)"
-        ],
-        [
-          "Versión",
-          "1.0"
-        ]
-      ]
+     "id": "campanas",
+     "es": "Campanas",
+     "en": "Range hoods"
+    },
+    {
+     "id": "refrigeradores",
+     "es": "Refrigeradores",
+     "en": "Refrigerators"
+    },
+    {
+     "id": "hornos",
+     "es": "Hornos",
+     "en": "Ovens"
+    },
+    {
+     "id": "accesorios",
+     "es": "Accesorios",
+     "en": "Accessories"
     }
-  ]
+   ]
+  },
+  {
+   "id": "bano",
+   "num": "04",
+   "es": "Baño",
+   "en": "Bathroom",
+   "subs": [
+    {
+     "id": "wc",
+     "es": "WC",
+     "en": "Toilets"
+    },
+    {
+     "id": "lavabos",
+     "es": "Lavabos",
+     "en": "Washbasins"
+    },
+    {
+     "id": "regaderas",
+     "es": "Regaderas",
+     "en": "Showers"
+    },
+    {
+     "id": "accesorios",
+     "es": "Accesorios",
+     "en": "Accessories"
+    },
+    {
+     "id": "muebles",
+     "es": "Muebles",
+     "en": "Furniture"
+    }
+   ]
+  },
+  {
+   "id": "iluminacion",
+   "num": "05",
+   "es": "Iluminación",
+   "en": "Lighting",
+   "subs": [
+    {
+     "id": "interior",
+     "es": "Interior",
+     "en": "Interior"
+    },
+    {
+     "id": "exterior",
+     "es": "Exterior",
+     "en": "Exterior"
+    },
+    {
+     "id": "decorativa",
+     "es": "Decorativa",
+     "en": "Decorative"
+    },
+    {
+     "id": "emergencia",
+     "es": "Emergencia",
+     "en": "Emergency"
+    },
+    {
+     "id": "industrial",
+     "es": "Industrial",
+     "en": "Industrial"
+    }
+   ]
+  },
+  {
+   "id": "electrico",
+   "num": "06",
+   "es": "Eléctrico",
+   "en": "Electrical",
+   "subs": [
+    {
+     "id": "contactos",
+     "es": "Contactos",
+     "en": "Outlets"
+    },
+    {
+     "id": "apagadores",
+     "es": "Apagadores",
+     "en": "Switches"
+    },
+    {
+     "id": "tableros",
+     "es": "Tableros",
+     "en": "Panels"
+    },
+    {
+     "id": "charolas",
+     "es": "Charolas",
+     "en": "Cable trays"
+    },
+    {
+     "id": "canalizaciones",
+     "es": "Canalizaciones",
+     "en": "Conduits"
+    }
+   ]
+  },
+  {
+   "id": "hvac",
+   "num": "07",
+   "es": "HVAC",
+   "en": "HVAC",
+   "subs": [
+    {
+     "id": "umas",
+     "es": "UMAs",
+     "en": "Air handling units"
+    },
+    {
+     "id": "minisplit",
+     "es": "Minisplit",
+     "en": "Mini-split"
+    },
+    {
+     "id": "difusores",
+     "es": "Difusores",
+     "en": "Diffusers"
+    },
+    {
+     "id": "rejillas",
+     "es": "Rejillas",
+     "en": "Grilles"
+    },
+    {
+     "id": "extractores",
+     "es": "Extractores",
+     "en": "Exhaust fans"
+    },
+    {
+     "id": "accesorios",
+     "es": "Accesorios",
+     "en": "Accessories"
+    }
+   ]
+  },
+  {
+   "id": "hidrosanitario",
+   "num": "08",
+   "es": "Hidrosanitario",
+   "en": "Plumbing",
+   "subs": [
+    {
+     "id": "tuberias",
+     "es": "Tuberías",
+     "en": "Pipes"
+    },
+    {
+     "id": "valvulas",
+     "es": "Válvulas",
+     "en": "Valves"
+    },
+    {
+     "id": "bombas",
+     "es": "Bombas",
+     "en": "Pumps"
+    },
+    {
+     "id": "coladeras",
+     "es": "Coladeras",
+     "en": "Drains"
+    },
+    {
+     "id": "accesorios",
+     "es": "Accesorios",
+     "en": "Accessories"
+    }
+   ]
+  },
+  {
+   "id": "estructura",
+   "num": "09",
+   "es": "Estructura",
+   "en": "Structure",
+   "subs": [
+    {
+     "id": "columnas",
+     "es": "Columnas",
+     "en": "Columns"
+    },
+    {
+     "id": "vigas",
+     "es": "Vigas",
+     "en": "Beams"
+    },
+    {
+     "id": "perfiles",
+     "es": "Perfiles",
+     "en": "Profiles"
+    },
+    {
+     "id": "conexiones",
+     "es": "Conexiones",
+     "en": "Connections"
+    },
+    {
+     "id": "acero",
+     "es": "Acero",
+     "en": "Steel"
+    }
+   ]
+  },
+  {
+   "id": "equipamiento",
+   "num": "10",
+   "es": "Equipamiento",
+   "en": "Equipment",
+   "subs": [
+    {
+     "id": "industrial",
+     "es": "Industrial",
+     "en": "Industrial"
+    },
+    {
+     "id": "comercial",
+     "es": "Comercial",
+     "en": "Commercial"
+    },
+    {
+     "id": "oficina",
+     "es": "Oficina",
+     "en": "Office"
+    },
+    {
+     "id": "seguridad",
+     "es": "Seguridad",
+     "en": "Security"
+    }
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "id": "pack-01-electrico-basico",
+   "es": "Pack 01 · Eléctrico básico",
+   "en": "Pack 01 · Electrical basics",
+   "price": 0
+  },
+  {
+   "id": "pack-02-electrico-pro",
+   "es": "Pack 02 · Eléctrico Pro",
+   "en": "Pack 02 · Electrical Pro",
+   "price": 5
+  },
+  {
+   "id": "pack-03-arquitectura",
+   "es": "Pack 03 · Arquitectura",
+   "en": "Pack 03 · Architecture",
+   "price": 0
+  }
+ ],
+ "objects": [
+  {
+   "id": "centro-de-carga-qo",
+   "cat": "electrico",
+   "sub": "tableros",
+   "pack": "pack-01-electrico-basico",
+   "icon": "panel",
+   "status": "available",
+   "es": "Centro de carga QO",
+   "en": "QO load center",
+   "tags": [
+    "2 a 42 espacios",
+    "MEP conectable"
+   ],
+   "file": "library-files/centro-de-carga-qo-atl.zip",
+   "fileName": "Centro de Carga QO ATL.gsm",
+   "version": "1.0",
+   "desc_es": "Centro de carga paramétrico para ArchiCAD, con salidas MEP para tubería conduit. Un solo objeto cubre desde 2 hasta 42 espacios: eliges número de espacios, serie, montaje, pastilla de cada circuito, cargas y señal de riesgo.",
+   "desc_en": "Parametric load center for ArchiCAD with MEP outlets for conduit. A single object covers 2 to 42 spaces: choose number of spaces, series, mounting, breaker per circuit, loads and hazard sign.",
+   "specs": [
+    [
+     "Modelo de referencia",
+     "Square D QO / Homeline"
+    ],
+    [
+     "Espacios",
+     "2 a 42 circuitos"
+    ],
+    [
+     "Conexión MEP",
+     "Salidas para tubería conduit (1/2\" a 2 1/2\"), máximo espacios + 2, tope 18"
+    ],
+    [
+     "Requiere",
+     "ArchiCAD 29 o posterior · Biblioteca MEP de ArchiCAD"
+    ],
+    [
+     "Formato",
+     "GSM (objeto GDL)"
+    ],
+    [
+     "Versión",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "celosia-soga",
+   "cat": "arquitectura",
+   "sub": "fachadas",
+   "pack": "pack-03-arquitectura",
+   "icon": "lattice",
+   "image": "assets/img/library/celosia-soga-atl.jpg",
+   "status": "available",
+   "es": "Celosía de tabique en soga",
+   "en": "Running-bond brick screen",
+   "tags": [
+    "Separación en degradado",
+    "Paramétrica"
+   ],
+   "file": "library-files/celosia-soga-atl.zip",
+   "fileName": "Celosia Soga ATL.gsm",
+   "version": "1.0",
+   "desc_es": "Celosía paramétrica de tabique en soga para ArchiCAD. Cada tabique es una pieza real y la separación entre piezas se abre en degradado, de casi cerrada a muy calada. Eliges medidas del tabique, junta, separación inicial y final, dirección y cuatrapeo; cada hilada ajusta sus piezas para cerrar exacto en los extremos.",
+   "desc_en": "Parametric running-bond brick screen for ArchiCAD. Every brick is a real piece and the spacing opens up as a gradient, from almost closed to very open. Set brick size, joint, start and end spacing, direction and stagger; each course adjusts its pieces to close exactly at the ends.",
+   "specs": [
+    [
+     "Tabique por defecto",
+     "28 × 14 × 7 cm, junta 1.5 cm"
+    ],
+    [
+     "Separación",
+     "Degradado configurable (ej. 2 a 14 cm)"
+    ],
+    [
+     "Dirección",
+     "Derecha, izquierda, arriba o abajo"
+    ],
+    [
+     "Aparejo",
+     "Soga cuatrapeada, sin medias piezas sueltas"
+    ],
+    [
+     "Requiere",
+     "ArchiCAD 29 o posterior"
+    ],
+    [
+     "Formato",
+     "GSM (objeto GDL)"
+    ],
+    [
+     "Versión",
+     "1.0"
+    ]
+   ]
+  }
+ ]
 }

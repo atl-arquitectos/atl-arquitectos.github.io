@@ -224,3 +224,10 @@ levantar uno rápido con `python3 -m http.server 8787` desde la raíz del repo y
 - **Analítica privada:** `assets/js/analytics.js` (GoatCounter) incluido en TODAS las páginas pero INACTIVO
   hasta poner el código del sitio en `var CODE = ''`. El panel de GoatCounter solo lo ve el dueño (cuenta
   con login). Cuenta eventos `registro-<id>` y `descarga-<id>` en las fichas. No cuenta en localhost.
+
+## ATL Library — segundo objeto: Celosía de tabique en soga (2026-11-30)
+- `library-files/celosia-soga-atl.zip` (gsm protegido + instrucciones), fuente en
+  `~/Documents/ATL documentos/Biblioteca ATL/Objetos/Celosia Soga ATL/` (tools/gen.py → src → build; `publicar/` tiene el zip y la imagen).
+- Nuevo pack gratis `pack-03-arquitectura`. Categoría arquitectura › fachadas.
+- Los objetos ahora aceptan campo opcional `image` (ruta en `assets/img/library/`): se muestra en la tarjeta del
+  catálogo y en la ficha en lugar del ícono SVG. Nuevo ícono `lattice` en ICONS de library-catalog.html.
