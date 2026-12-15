@@ -3,49 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experiencia — ATL Arquitectos</title>
+<title>Experiencia — ATL arquitectos</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="https://www.atl-arquitectos.com/images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="estilo.css?v=1797378199">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<!-- Sistema de diseño del sitio (se copia de atl-arquitectos/assets/css/atl.css al construir) -->
+<link rel="stylesheet" href="assets/css/atl.css?v=1797378413">
+<link rel="stylesheet" href="estilo.css?v=1797378413">
 </head>
 <body>
+<canvas id="threejs-bg" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
-<header class="nav">
-  <a class="nav-logo" href="#portada">ATL<span>arquitectos</span></a>
-  <span class="nav-miga" id="miga"></span>
-  <nav class="nav-links">
-    <a href="#proyecto">El proyecto</a>
-    <a href="#plantas" data-si="niveles">Plantas</a>
-    <a href="#exterior">Exterior</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#contacto" class="nav-cta">Contacto</a>
-  </nav>
-</header>
+<!-- Menú móvil, menú, cinta y pie: se copian del sitio (servicios.html) al construir -->
+<div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="https://www.atl-arquitectos.com/proyectos.html">Proyectos</a></li>
+            <li><a href="https://www.atl-arquitectos.com/servicios.html">Servicios</a></li>
+            <li><a href="https://www.atl-arquitectos.com/quienes_somos.html">Estudio</a></li>
+            <li><a href="https://www.atl-arquitectos.com/contacto.html">Contacto</a></li>
+            <li><a href="https://www.atl-arquitectos.com/library.html" style="color:var(--lilac);opacity:0.85;">ATL Library</a></li>
+        </ul>
+        <div class="nav-social">
+            <a href="https://www.instagram.com/atl.arquitectos/" target="_blank" rel="noopener noreferrer" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/ATL.arquitectos/" target="_blank" rel="noopener noreferrer" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="mailto:proyectos@atl-arquitectos.com" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></a>
+            <a href="https://wa.me/525514127413" target="_blank" rel="noopener noreferrer" title="WhatsApp"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.439.5.5 7.439.5 16c0 2.777.726 5.384 1.993 7.647L.5 31.5l8.085-2.118A15.432 15.432 0 0 0 16 31.5c8.561 0 15.5-6.939 15.5-15.5S24.561.5 16 .5zm0 28.3a12.71 12.71 0 0 1-6.479-1.766l-.464-.277-4.797 1.258 1.279-4.674-.303-.479A12.717 12.717 0 0 1 3.2 16C3.2 9.2 9.2 3.2 16 3.2c6.8 0 12.8 6 12.8 12.8 0 6.8-6 12.8-12.8 12.8zm7.016-9.584c-.385-.192-2.274-1.122-2.627-1.25-.352-.128-.607-.192-.863.192-.255.385-.993 1.25-1.217 1.506-.224.255-.449.288-.833.096-.385-.192-1.624-.599-3.093-1.909-1.143-1.02-1.914-2.279-2.138-2.664-.224-.385-.024-.593.168-.784.173-.172.385-.449.577-.673.192-.224.256-.385.384-.641.128-.256.064-.481-.032-.673-.096-.192-.863-2.081-1.183-2.849-.311-.748-.627-.647-.863-.659-.224-.011-.48-.013-.736-.013-.255 0-.672.096-1.024.481-.352.384-1.344 1.314-1.344 3.203 0 1.889 1.376 3.714 1.568 3.97.192.256 2.709 4.136 6.564 5.799.918.396 1.634.633 2.191.811.921.293 1.759.252 2.42.153.739-.11 2.274-.929 2.595-1.826.32-.896.32-1.664.224-1.826-.096-.16-.352-.256-.737-.448z"/></svg></a>
+        </div>
+    </div>
+<nav id="nav">
+        <a href="https://www.atl-arquitectos.com/index.html" class="nav-logo">ATL<span>arquitectos</span></a>
+        <ul class="nav-links">
+            <li><a href="https://www.atl-arquitectos.com/proyectos.html">Proyectos</a></li>
+            <li><a href="https://www.atl-arquitectos.com/servicios.html">Servicios</a></li>
+            <li><a href="https://www.atl-arquitectos.com/quienes_somos.html">Estudio</a></li>
+            <li><a href="https://www.atl-arquitectos.com/contacto.html">Contacto</a></li>
+            <li><a href="https://www.atl-arquitectos.com/library.html" style="color:var(--lilac);opacity:0.85;">ATL Library</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="nav-social">
+                <a href="https://www.instagram.com/atl.arquitectos/" target="_blank" rel="noopener noreferrer" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                <a href="https://www.facebook.com/ATL.arquitectos/" target="_blank" rel="noopener noreferrer" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                <a href="mailto:proyectos@atl-arquitectos.com" title="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></a>
+                <a href="https://wa.me/525514127413" target="_blank" rel="noopener noreferrer" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.439.5.5 7.439.5 16c0 2.777.726 5.384 1.993 7.647L.5 31.5l8.085-2.118A15.432 15.432 0 0 0 16 31.5c8.561 0 15.5-6.939 15.5-15.5S24.561.5 16 .5zm0 28.3a12.71 12.71 0 0 1-6.479-1.766l-.464-.277-4.797 1.258 1.279-4.674-.303-.479A12.717 12.717 0 0 1 3.2 16C3.2 9.2 9.2 3.2 16 3.2c6.8 0 12.8 6 12.8 12.8 0 6.8-6 12.8-12.8 12.8zm7.016-9.584c-.385-.192-2.274-1.122-2.627-1.25-.352-.128-.607-.192-.863.192-.255.385-.993 1.25-1.217 1.506-.224.255-.449.288-.833.096-.385-.192-1.624-.599-3.093-1.909-1.143-1.02-1.914-2.279-2.138-2.664-.224-.385-.024-.593.168-.784.173-.172.385-.449.577-.673.192-.224.256-.385.384-.641.128-.256.064-.481-.032-.673-.096-.192-.863-2.081-1.183-2.849-.311-.748-.627-.647-.863-.659-.224-.011-.48-.013-.736-.013-.255 0-.672.096-1.024.481-.352.384-1.344 1.314-1.344 3.203 0 1.889 1.376 3.714 1.568 3.97.192.256 2.709 4.136 6.564 5.799.918.396 1.634.633 2.191.811.921.293 1.759.252 2.42.153.739-.11 2.274-.929 2.595-1.826.32-.896.32-1.664.224-1.826-.096-.16-.352-.256-.737-.448z"/></svg></a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
 
-<!-- PORTADA -->
-<section id="portada" class="portada">
-  <div class="portada-img" id="portadaImg"></div>
-  <div class="portada-velo"></div>
-  <div class="portada-txt">
-    <p class="ceja" id="portadaCeja"></p>
-    <h1 id="titulo"></h1>
-    <p class="lema" id="lema"></p>
-    <div class="botones">
-      <a class="btn btn-lleno" href="#plantas" data-si="niveles">Recorrer el proyecto</a>
-      <a class="btn" href="#proyecto">Conocer más</a>
+<div class="section-dots" id="sectionDots"></div>
+
+<!-- PORTADA (misma estructura que las portadas del sitio) -->
+<section class="page-hero" id="portada">
+  <div class="page-hero-bg"><div class="portada-img" id="portadaImg"></div></div>
+  <div class="page-hero-fade"></div>
+  <div class="page-hero-content">
+    <div class="section-label" style="margin-bottom:1rem;" id="portadaCeja"></div>
+    <h1><span id="titulo"></span></h1>
+    <p id="lema"></p>
+    <div class="portada-botones">
+      <a class="btn-primary" href="#plantas" data-si="niveles" id="btnRecorrer">Recorrer el proyecto</a>
+      <a class="btn-secondary" href="#proyecto">Conocer más</a>
     </div>
   </div>
-  <div class="portada-baja"><span>Desliza</span><i></i></div>
+  <div class="page-scroll-hint"><span>Scroll</span><div class="page-scroll-hint-line"></div></div>
 </section>
 
+<div class="marquee-band">
+        <div class="marquee-track">
+            <!-- repeated twice for seamless loop -->
+            <div class="marquee-item">Arquitectura<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Diseño<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Innovación<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Interiorismo<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Construcción<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Remodelación<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Experimentación<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Humanismo<span class="marquee-dot"></span></div>
+            <div class="marquee-item">CDMX<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Arquitectura<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Diseño<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Innovación<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Interiorismo<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Construcción<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Remodelación<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Experimentación<span class="marquee-dot"></span></div>
+            <div class="marquee-item">Humanismo<span class="marquee-dot"></span></div>
+            <div class="marquee-item">CDMX<span class="marquee-dot"></span></div>
+        </div>
+    </div>
+
 <!-- EL PROYECTO -->
-<section id="proyecto" class="bloque proyecto">
+<section id="proyecto" class="bloque">
   <div class="caja dos-col">
     <div>
-      <p class="ceja">El proyecto</p>
+      <div class="section-label">El proyecto</div>
       <h2 id="proyTitulo"></h2>
       <p class="parrafo" id="proyTexto"></p>
       <div class="datos" id="datos"></div>
@@ -55,7 +113,7 @@
 </section>
 
 <!-- PLANTAS -->
-<section id="plantas" class="bloque plantas" data-si="niveles">
+<section id="plantas" class="plantas" data-si="niveles">
   <div class="planta-escena">
     <div class="planta-lienzo" id="plantaLienzo"></div>
     <div class="planta-pie">
@@ -72,9 +130,9 @@
 </section>
 
 <!-- EXTERIOR -->
-<section id="exterior" class="bloque exterior">
+<section id="exterior" class="bloque">
   <div class="caja">
-    <p class="ceja">Exterior</p>
+    <div class="section-label">Exterior</div>
     <h2 id="extTitulo">De día y de noche</h2>
     <div class="compara" id="compara">
       <img class="c-dia" id="cDia" alt="">
@@ -87,11 +145,11 @@
 </section>
 
 <!-- NOSOTROS -->
-<section id="nosotros" class="bloque nosotros">
+<section id="nosotros" class="bloque">
   <div class="caja dos-col">
     <div class="nos-foto" id="nosFoto"></div>
     <div>
-      <p class="ceja">Quiénes somos</p>
+      <div class="section-label">Quiénes somos</div>
       <h2 id="nosTitulo"></h2>
       <p class="parrafo" id="nosTexto"></p>
       <blockquote id="frase"></blockquote>
@@ -101,16 +159,26 @@
 </section>
 
 <!-- CONTACTO -->
-<section id="contacto" class="bloque contacto">
+<section id="contacto" class="bloque">
   <div class="caja centro">
-    <p class="ceja">Tu proyecto</p>
+    <div class="section-label">Tu proyecto</div>
     <h2>¿Tienes un proyecto en mente?</h2>
     <p class="parrafo">Cuéntanos tu idea y la convertimos en un diseño hecho a tu medida.</p>
-    <a class="btn btn-lleno" id="btnWa" target="_blank" rel="noopener">Cotiza tu proyecto</a>
+    <a class="btn-primary" id="btnWa" target="_blank" rel="noopener">Cotiza tu proyecto</a>
     <p class="contacto-lineas" id="contactoLineas"></p>
   </div>
-  <footer class="pie"><span class="nav-logo">ATL<span>arquitectos</span></span><span id="pieTxt"></span></footer>
 </section>
+
+<footer>
+        <a href="https://www.atl-arquitectos.com/index.html" class="footer-logo">ATL<span>arquitectos</span></a>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/atl.arquitectos/" target="_blank" rel="noopener noreferrer" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.facebook.com/ATL.arquitectos/" target="_blank" rel="noopener noreferrer" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="mailto:proyectos@atl-arquitectos.com" title="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></a>
+            <a href="https://wa.me/525514127413" target="_blank" rel="noopener noreferrer" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.439.5.5 7.439.5 16c0 2.777.726 5.384 1.993 7.647L.5 31.5l8.085-2.118A15.432 15.432 0 0 0 16 31.5c8.561 0 15.5-6.939 15.5-15.5S24.561.5 16 .5zm0 28.3a12.71 12.71 0 0 1-6.479-1.766l-.464-.277-4.797 1.258 1.279-4.674-.303-.479A12.717 12.717 0 0 1 3.2 16C3.2 9.2 9.2 3.2 16 3.2c6.8 0 12.8 6 12.8 12.8 0 6.8-6 12.8-12.8 12.8zm7.016-9.584c-.385-.192-2.274-1.122-2.627-1.25-.352-.128-.607-.192-.863.192-.255.385-.993 1.25-1.217 1.506-.224.255-.449.288-.833.096-.385-.192-1.624-.599-3.093-1.909-1.143-1.02-1.914-2.279-2.138-2.664-.224-.385-.024-.593.168-.784.173-.172.385-.449.577-.673.192-.224.256-.385.384-.641.128-.256.064-.481-.032-.673-.096-.192-.863-2.081-1.183-2.849-.311-.748-.627-.647-.863-.659-.224-.011-.48-.013-.736-.013-.255 0-.672.096-1.024.481-.352.384-1.344 1.314-1.344 3.203 0 1.889 1.376 3.714 1.568 3.97.192.256 2.709 4.136 6.564 5.799.918.396 1.634.633 2.191.811.921.293 1.759.252 2.42.153.739-.11 2.274-.929 2.595-1.826.32-.896.32-1.664.224-1.826-.096-.16-.352-.256-.737-.448z"/></svg></a>
+        </div>
+        <p class="footer-copy">© 2026 ATL arquitectos</p>
+    </footer>
 
 <!-- VISOR DE ESPACIOS (360° o imagen) -->
 <div class="visor" id="visor" aria-hidden="true">
@@ -128,10 +196,32 @@
   <button class="visor-flecha der" id="visorNext" aria-label="Siguiente">›</button>
 </div>
 
-<div class="cursor" id="cursor"></div>
+<div class="cursor-reel" id="reelCursor"></div>
 
-<script src="datos.js?v=1797378199"></script>
-<script src="pano.js?v=1797378199"></script>
-<script src="app.js?v=1797378199"></script>
+<script>
+  /* Igual que el sitio: menú móvil, cursor y menú translúcido al bajar */
+  (function () {
+    const toggle = document.getElementById('navToggle'), menu = document.getElementById('mobileMenu');
+    if (toggle && menu) {
+      const cerrar = () => { toggle.classList.remove('open'); menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+      toggle.addEventListener('click', () => { const a = toggle.classList.toggle('open'); menu.classList.toggle('open', a); toggle.setAttribute('aria-expanded', String(a)); });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrar));
+      addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+    }
+    const c = document.getElementById('cursor'), r = document.getElementById('cursorRing');
+    if (matchMedia('(pointer: fine)').matches) document.addEventListener('mousemove', e => {
+      c.style.left = e.clientX - 3 + 'px'; c.style.top = e.clientY - 3 + 'px';
+      r.style.left = e.clientX - 16 + 'px'; r.style.top = e.clientY - 16 + 'px';
+    });
+    const nav = document.getElementById('nav');
+    const glass = () => nav && nav.classList.toggle('scrolled', scrollY > 60);
+    addEventListener('scroll', glass); glass();
+  })();
+</script>
+<script src="datos.js?v=1797378413"></script>
+<script src="pano.js?v=1797378413"></script>
+<script src="app.js?v=1797378413"></script>
+<script src="assets/js/threejs-bg.js"></script>
+<script src="assets/js/sound-system.js"></script>
 </body>
 </html>

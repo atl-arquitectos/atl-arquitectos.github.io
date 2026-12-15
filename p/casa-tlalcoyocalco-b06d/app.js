@@ -13,11 +13,11 @@
     // Sin plantas: los espacios se recorren desde tarjetas y el botón de portada abre el primero
     document.querySelectorAll('.nav-links [data-si="niveles"], #plantas').forEach(e => e.remove());
     const conImg = espacios.filter(e => e.imagen);
-    const btn = document.querySelector('.portada [data-si="niveles"]');
+    const btn = $("btnRecorrer");
     if (conImg.length) {
       btn.href = "#espacios"; btn.onclick = ev => { ev.preventDefault(); abrirVisor(espacios.indexOf(conImg[0])); };
-      const sec = el("section", "bloque", `<div class="caja"><p class="ceja">Recorrido</p><h2>Los espacios</h2><div class="galeria" id="tarjetas"></div></div>`);
-      sec.id = "espacios"; $("exterior").before(sec);
+      const sec = el("section", "bloque", `<div class="caja"><div class="section-label">Recorrido</div><h2>Los espacios</h2><div class="galeria" id="tarjetas"></div></div>`);
+      sec.id = "espacios"; sec.className = "bloque"; $("exterior").before(sec);
       conImg.forEach(e => { const d = el("div", "tarjeta", `<span>${esc(e.nombre)}${e.pano ? " · 360°" : ""}</span>`);
         d.style.backgroundImage = `url("${e.miniatura || e.imagen}")`; d.onclick = () => abrirVisor(espacios.indexOf(e)); $("tarjetas").appendChild(d); });
     } else btn.remove();
@@ -25,10 +25,9 @@
 
   /* ---------- PORTADA ---------- */
   $("portadaImg").style.backgroundImage = `url("${P.portada}")`;
-  $("portadaCeja").textContent = [D.nombre, P.ubicacion].filter(Boolean).join(" · ");
+  $("portadaCeja").textContent = P.ubicacion || "Proyecto";
   $("titulo").textContent = P.nombre;
   $("lema").textContent = P.lema || "";
-  $("miga").textContent = P.nombre;
 
   /* ---------- EL PROYECTO ---------- */
   $("proyTitulo").textContent = P.titulo || P.nombre;
@@ -121,16 +120,28 @@
 
   /* ---------- NOSOTROS / CONTACTO ---------- */
   $("nosTitulo").textContent = D.nosotros_titulo; $("nosTexto").textContent = D.nosotros_texto; $("frase").textContent = `“${D.frase}”`;
-  if (D.nosotros_foto) $("nosFoto").style.backgroundImage = `url("${D.nosotros_foto}")`; else $("nosFoto").innerHTML = '<img src="img/logo.png" alt="">';
+  if (D.nosotros_foto) $("nosFoto").style.backgroundImage = `url("${D.nosotros_foto}")`; else $("nosFoto").innerHTML = '<img src="assets/img/atl-logo-white.png" alt="ATL arquitectos">';
   (D.servicios || []).forEach(s => $("servicios").appendChild(el("li", "", esc(s))));
   const wa = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(`Hola, vi el proyecto ${P.nombre} y me gustaría cotizar el mío.`)}`;
   $("btnWa").href = wa;
   $("contactoLineas").innerHTML = `<a href="${wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.whatsapp_texto)}</a><a href="mailto:${esc(D.correo)}">${esc(D.correo)}</a><a href="https://www.instagram.com/${esc(D.instagram)}/" target="_blank" rel="noopener">Instagram @${esc(D.instagram)}</a><a href="https://${esc(D.web)}" target="_blank" rel="noopener">${esc(D.web)}</a>`;
-  $("pieTxt").textContent = `© ${new Date().getFullYear()} ${D.nombre} · ${D.frase}`;
+
+  /* ---------- PUNTOS LATERALES (igual que el sitio) ---------- */
+  (function () {
+    const cont = $("sectionDots"); if (!cont) return;
+    const secs = [["proyecto", "El proyecto"], ["espacios", "Espacios"], ["plantas", "Plantas"], ["exterior", "Exterior"], ["nosotros", "Nosotros"], ["contacto", "Contacto"]]
+      .filter(([id]) => $(id));
+    secs.forEach(([id, et], i) => { const d = el("div", "section-dot" + (i ? "" : " active")); d.dataset.target = id; d.dataset.label = et;
+      d.onclick = () => $(id).scrollIntoView({ behavior: "smooth", block: "start" }); cont.appendChild(d); });
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+      cont.querySelectorAll(".section-dot").forEach(d => d.classList.toggle("active", d.dataset.target === e.target.id)); }),
+      { threshold: 0.2, rootMargin: "-10% 0px -10% 0px" });
+    secs.forEach(([id]) => obs.observe($(id)));
+  })();
 
   /* ---------- MODO REEL: línea de tiempo que se dibuja cuadro por cuadro ---------- */
   if (!REEL) return;
-  const cur = $("cursor");
+  const cur = $("reelCursor");
   const suave = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const topDe = id => { const e = $(id); return e ? e.getBoundingClientRect().top + scrollY : 0; };
   const fijarScroll = y => window.scrollTo(0, Math.round(y));
