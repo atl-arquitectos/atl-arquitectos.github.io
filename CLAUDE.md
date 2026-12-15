@@ -231,3 +231,6 @@ levantar uno rápido con `python3 -m http.server 8787` desde la raíz del repo y
 - Nuevo pack gratis `pack-03-arquitectura`. Categoría arquitectura › fachadas.
 - Los objetos ahora aceptan campo opcional `image` (ruta en `assets/img/library/`): se muestra en la tarjeta del
   catálogo y en la ficha en lugar del ícono SVG. Nuevo ícono `lattice` en ICONS de library-catalog.html.
+
+## Experiencias de clientes (`p/`)
+- `p/<proyecto>-<código>/`: páginas interactivas privadas por proyecto (planta con puntos, 360°, día/noche). Las genera `~/Desktop/ATL-Flujo/experiencias/armar.py publicar … --subir`; **no se editan a mano aquí** (se sobrescriben al republicar). Llevan `noindex` y `robots.txt` bloquea `/p/`. No se enlazan desde el menú.
