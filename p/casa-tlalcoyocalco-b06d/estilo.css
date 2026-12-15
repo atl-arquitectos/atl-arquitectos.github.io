@@ -1,9 +1,9 @@
 :root{
-  --fondo:#0b0c0e; --fondo2:#121418; --linea:rgba(255,255,255,.09);
+  --fondo:#080808; --fondo2:#121418; --linea:rgba(255,255,255,.09);
   --texto:#ecebe8; --tenue:#9a9aa2; --lila:#c4b5d4; --terra:#d4845a;
-  --serif:"Cormorant Garamond","Baskerville","Hoefler Text",Georgia,serif;
+  --serif:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
   --sans:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
-  --cond:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --cond:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -178,3 +178,47 @@ body.reel .portada-baja{display:none}
 .galeria .tarjeta{position:relative;display:flex;align-items:flex-end;padding:.9rem;cursor:pointer}
 .galeria .tarjeta::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(0deg,#000a,#0000 55%)}
 .galeria .tarjeta span{position:relative;font-family:var(--serif);font-size:1.5rem}
+
+/* ===== Tipografía ATL (igual que www.atl-arquitectos.com) =====
+   Títulos: Barlow Condensed en mayúsculas · Etiquetas, menú y botones: Inter muy espaciado · Texto: Inter ligero */
+body{font-weight:300}
+h1,h2{font-family:var(--serif);text-transform:uppercase;letter-spacing:.05em;line-height:.95}
+h1{font-weight:600;font-size:clamp(3.2rem,8vw,7.5rem)}
+h2{font-weight:500;font-size:clamp(2.3rem,4.6vw,4.2rem)}
+.ceja{font-family:var(--sans);font-size:.6rem;font-weight:300;letter-spacing:.4em;display:flex;align-items:center;gap:1.2rem}
+.ceja::before{content:"";width:3rem;height:1px;background:var(--lila)}
+.centro .ceja{justify-content:center}
+.parrafo,.lema,.visor-texto{font-weight:200;color:rgba(255,255,255,.7);line-height:1.9;letter-spacing:.02em}
+.lema{font-weight:300;letter-spacing:.12em;color:rgba(255,255,255,.9);font-size:clamp(.8rem,1.3vw,1rem)}
+.cota{font-family:var(--sans);font-size:.6rem;font-weight:300;letter-spacing:.4em}
+.pista{font-size:.65rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.nav-logo{font-family:var(--serif);font-size:1.1rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:#fff;display:inline-flex;align-items:baseline}
+.nav-logo span{font-weight:200;opacity:.75;margin-left:5px;letter-spacing:.1em;text-transform:none}
+.nav-miga{font-size:.6rem;font-weight:300;letter-spacing:.3em}
+.nav-links{font-size:.65rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.nav-cta{border-radius:0;border-color:rgba(255,255,255,.3);color:#fff!important;padding:.55rem 1.2rem}
+.btn{border-radius:0;padding:1rem 2.5rem;font-size:.65rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;border-color:rgba(255,255,255,.3)}
+.btn-lleno{background:#fff;border-color:#fff;color:#080808;font-weight:500}
+.btn-lleno:hover{background:var(--lila);border-color:var(--lila)}
+.dato{border-radius:0;background:transparent}
+.dato b{font-family:var(--serif);font-weight:500;font-size:2rem;letter-spacing:.03em}
+.dato span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300}
+.mosaico div,.galeria div,.compara,.nos-foto,.panel,.visor-mini,.lista li,.lista li i,.niveles button{border-radius:0}
+.galeria .tarjeta::before{border-radius:0}
+.galeria .tarjeta span{font-family:var(--serif);font-size:1.3rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.niveles button{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
+.niveles button b{font-family:var(--serif);font-weight:600}
+.panel-tit{font-family:var(--sans);font-size:.6rem;letter-spacing:.4em;font-weight:300}
+.lista li b{font-weight:300;font-size:.82rem}
+.lista li small{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase}
+.c-et{font-family:var(--sans);font-size:.6rem;font-weight:300;letter-spacing:.3em;border-radius:0}
+blockquote{font-family:var(--sans);font-style:normal;font-weight:300;font-size:1rem;letter-spacing:.08em;line-height:1.8;color:rgba(255,255,255,.9);border-left:1px solid var(--terra)}
+.servicios{font-size:.65rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.contacto h2{font-size:clamp(2.6rem,6vw,5.2rem);max-width:16ch}
+.contacto-lineas{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-weight:300}
+.pie{font-size:.6rem;letter-spacing:.15em}
+.pie .nav-logo{font-size:.9rem}
+.portada-baja{font-family:var(--sans);font-size:.48rem;letter-spacing:.35em}
+.punto span{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;border-radius:0}
+.visor-pie h2{font-size:clamp(3rem,7vw,6rem)}
+@media (max-width:900px){h1{font-size:clamp(2.6rem,12vw,3.8rem)} .visor-pie h2{font-size:2.8rem}}
