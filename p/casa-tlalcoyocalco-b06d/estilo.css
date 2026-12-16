@@ -42,6 +42,11 @@ h2{font-family:var(--font-title);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:
 .planta-svg .mueble{fill:none;stroke:#555;stroke-width:.02}
 .planta-svg .escalera,.planta-svg .barandal{fill:none;stroke:#777;stroke-width:.02}
 .planta-svg .losa{fill:#111;stroke:#262626;stroke-width:.02}
+.planta-svg .escalera{fill:rgba(255,255,255,.03)}
+.planta-svg .vidrio{fill:none;stroke:#b9b9b9;stroke-width:.015}
+.planta-svg .linea{fill:none;stroke:#8a8a8a;stroke-width:.018}
+.planta-svg .abatimiento{fill:none;stroke:#6a6a6a;stroke-width:.012;stroke-dasharray:.06 .04}
+.planta-svg .huella{fill:none;stroke:#9a9a9a;stroke-width:.018}
 .planta-svg .zona{fill:rgba(196,181,212,.04);stroke:none;transition:fill .3s}
 .planta-svg .zona.activa{fill:rgba(196,181,212,.18)}
 .punto{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;cursor:pointer;
