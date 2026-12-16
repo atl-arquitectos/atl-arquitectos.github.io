@@ -72,7 +72,8 @@
       const b = el("button", "", `<b>${String(i + 1).padStart(2, "0")}</b>${esc(n.nombre)}`);
       b.dataset.i = n.indice; b.onclick = () => verNivel(n, true); $("niveles").appendChild(b);
     });
-    verNivel(niveles.find(n => espacios.some(e => e.nivel === n.indice)) || niveles[0]);
+    const peso = n => espacios.filter(e => e.nivel === n.indice).reduce((t, e) => t + 1 + (e.imagen ? 100 : 0), 0);
+    verNivel(niveles.reduce((m, n) => peso(n) > peso(m) ? n : m, niveles[0]));  // el nivel con más renders/espacios
     addEventListener("resize", () => { const c = $("plantaLienzo").firstChild; if (c) ajustar(c, $("plantaLienzo")); });
   }
 
