@@ -15,11 +15,11 @@
     const conImg = espacios.filter(e => e.imagen);
     const btn = $("btnRecorrer");
     if (conImg.length) {
-      btn.href = "#espacios"; btn.onclick = ev => { ev.preventDefault(); abrirVisor(espacios.indexOf(conImg[0])); };
+      btn.href = "#espacios"; btn.onclick = ev => { ev.preventDefault(); ir(espacios.indexOf(conImg[0])); };
       const sec = el("section", "bloque", `<div class="caja"><div class="section-label">Recorrido</div><h2>Los espacios</h2><div class="galeria" id="tarjetas"></div></div>`);
       sec.id = "espacios"; sec.className = "bloque"; $("exterior").before(sec);
       conImg.forEach(e => { const d = el("div", "tarjeta", `<span>${esc(e.nombre)}${e.pano ? " · 360°" : ""}</span>`);
-        d.style.backgroundImage = `url("${e.miniatura || e.imagen}")`; d.onclick = () => abrirVisor(espacios.indexOf(e)); $("tarjetas").appendChild(d); });
+        d.style.backgroundImage = `url("${e.miniatura || e.imagen}")`; d.onclick = () => ir(espacios.indexOf(e), d); $("tarjetas").appendChild(d); });
     } else btn.remove();
   }
 
@@ -43,7 +43,7 @@
     espacios.filter(e => e.nivel === nivel.indice && e.x != null).forEach(e => {
       const p = el("div", "punto", mini ? "" : `<span>${esc(e.nombre)}</span>`);
       p.style.left = e.x + "%"; p.style.top = e.y + "%"; p.dataset.id = e.id;
-      p.onclick = () => abrirVisor(espacios.indexOf(e));
+      p.onclick = () => ir(espacios.indexOf(e), p);
       p.onmouseenter = () => marcarZona(caja, e.id, true); p.onmouseleave = () => marcarZona(caja, e.id, false);
       caja.appendChild(p);
     });
@@ -54,10 +54,10 @@
     const w = +caja.dataset.w, h = +caja.dataset.h, W = cont.clientWidth, H = cont.clientHeight;
     const k = Math.min(W / w, H / h); caja.style.width = w * k + "px"; caja.style.height = h * k + "px";
   }
-  function verNivel(n) {
+  function verNivel(n, anim) {
     nivelActivo = n;
     const lienzo = $("plantaLienzo"); lienzo.innerHTML = "";
-    const caja = plantaSVG(n, false); lienzo.appendChild(caja); ajustar(caja, lienzo);
+    const caja = plantaSVG(n, false); lienzo.appendChild(caja); ajustar(caja, lienzo); if (anim) revelar(caja);
     $("plantaNombre").textContent = n.nombre; $("plantaCota").textContent = n.cotaTxt || "";
     [...$("niveles").children].forEach(b => b.classList.toggle("activo", +b.dataset.i === n.indice));
     const ul = $("lista"); ul.innerHTML = "";
@@ -65,12 +65,12 @@
   }
   function itemLista(e) {
     const li = el("li", "", `<i style="background-image:url('${e.miniatura || ""}')"></i><div><b>${esc(e.nombre)}</b><small>${e.pano ? "Recorrido 360°" : e.imagen ? "Vista" : "Próximamente"}${e.area ? " · " + e.area + " m²" : ""}</small></div>`);
-    li.dataset.id = e.id; li.onclick = () => abrirVisor(espacios.indexOf(e)); return li;
+    li.dataset.id = e.id; li.onclick = () => ir(espacios.indexOf(e)); return li;
   }
   if (niveles.length) {
     niveles.forEach((n, i) => {
       const b = el("button", "", `<b>${String(i + 1).padStart(2, "0")}</b>${esc(n.nombre)}`);
-      b.dataset.i = n.indice; b.onclick = () => verNivel(n); $("niveles").appendChild(b);
+      b.dataset.i = n.indice; b.onclick = () => verNivel(n, true); $("niveles").appendChild(b);
     });
     verNivel(niveles.find(n => espacios.some(e => e.nivel === n.indice)) || niveles[0]);
     addEventListener("resize", () => { const c = $("plantaLienzo").firstChild; if (c) ajustar(c, $("plantaLienzo")); });
@@ -95,12 +95,96 @@
     const ul = $("visorLista"); ul.innerHTML = "";
     navegables.forEach(x => { const li = itemLista(x); li.classList.toggle("activo", x === e); ul.appendChild(li); });
     pano.quieto = false;
-    return pano.cargar(e.imagen, !!e.pano);
+    return pano.cargar(e.imagen, !!e.pano).then(r => { ponerPuntos(); return r; });
   }
   function cerrarVisor() { visor.classList.remove("abierto"); visor.setAttribute("aria-hidden", "true"); actual = -1; }
-  function mover(d) { const k = navegables.indexOf(espacios[actual]); const sig = navegables[(k + d + navegables.length) % navegables.length]; abrirVisor(espacios.indexOf(sig)); }
-  $("visorCerrar").onclick = cerrarVisor; $("visorPrev").onclick = () => mover(-1); $("visorNext").onclick = () => mover(1);
-  addEventListener("keydown", e => { if (actual < 0) return; if (e.key === "Escape") cerrarVisor(); if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); });
+  function mover(d) { const k = navegables.indexOf(espacios[actual]); const sig = navegables[(k + d + navegables.length) % navegables.length]; ir(espacios.indexOf(sig)); }
+  $("visorCerrar").onclick = () => salir(); $("visorPrev").onclick = () => mover(-1); $("visorNext").onclick = () => mover(1);
+  addEventListener("keydown", e => { if (actual < 0) return; if (e.key === "Escape") salir(); if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); });
+
+  /* ---------- TRANSICIONES: oscurecer, acercarse al punto, avanzar dentro del 360 ---------- */
+  const TRANS = !REEL && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  async function cortina(si) { $("cortina").classList.toggle("on", si); if (TRANS) await espera(si ? 420 : 60); }
+  const rad = g => (g || 0) * Math.PI / 180;
+  // dirección en el plano de a hacia b (0 = hacia arriba del plano, sentido horario)
+  function rumbo(a, b) { const nv = niveles.find(n => n.indice === a.nivel); return Math.atan2((b.x - a.x) * nv.w, -(b.y - a.y) * nv.h); }
+  const lonEn = (esp, r) => r - rad(esp.orientacion);   // esa dirección, dentro del 360 de esp
+  function vecinos(e) {
+    if (!e || !e.pano || e.x == null || !niveles.length) return [];
+    return espacios.filter(o => o !== e && o.imagen && o.nivel === e.nivel && o.x != null)
+      .map(o => [o, Math.hypot(o.x - e.x, o.y - e.y)]).sort((p, q) => p[1] - q[1]).slice(0, 4).map(p => p[0]);
+  }
+  function ponerPuntos() {
+    const capa = $("visorPuntos"); capa.innerHTML = ""; const e = espacios[actual];
+    vecinos(e).forEach(o => {
+      const b = el("button", "p360", `<i></i><span>${esc(o.nombre)}</span>`);
+      b.dataset.lon = lonEn(e, rumbo(e, o));
+      b.onclick = ev => { ev.stopPropagation(); ir(espacios.indexOf(o), "escena"); };
+      capa.appendChild(b);
+    });
+    dibujarPuntos();
+  }
+  function dibujarPuntos() {
+    $("visorPuntos").querySelectorAll(".p360").forEach(b => {
+      const q = pano.modo === "pano" && pano.proyectar(+b.dataset.lon, -0.2);
+      b.style.display = q ? "" : "none"; if (q) b.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;
+    });
+  }
+  pano.alDibujar = dibujarPuntos;
+
+  let ocupado = false;
+  async function ir(i, desde) {
+    const e = espacios[i]; if (!e || !e.imagen || ocupado) return;
+    if (!TRANS) return abrirVisor(i);
+    ocupado = true; $("visorPuntos").classList.add("oculto");
+    try {
+      const abierto = actual >= 0, prev = espacios[actual];
+      const caminando = desde === "escena" && abierto && pano.modo === "pano";
+      if (!abierto && desde && desde.closest && desde.closest(".planta-svg")) {
+        const svg = desde.closest(".planta-svg");            // acercarse al punto del plano
+        svg.style.transformOrigin = `${e.x}% ${e.y}%`; svg.classList.add("entrando");
+        await espera(380);
+      } else if (!abierto && desde && desde.classList) {
+        desde.classList.add("entrando"); await espera(250);  // tarjeta
+      } else if (caminando) {                                  // avanzar hacia la puerta
+        $("visorLienzo").classList.add("avanzando");
+        await Promise.all([pano.animar({ yaw: lonEn(prev, rumbo(prev, e)), pitch: -0.08, fov: 0.55 }, 800), espera(380).then(() => cortina(true))]);
+      }
+      await cortina(true);
+      $("visorLienzo").classList.remove("avanzando");
+      // al llegar, mirar en la dirección en que se venía caminando
+      pano.yawInicial = caminando && e.pano ? lonEn(e, rumbo(prev, e)) : 0;
+      pano.pitch = 0; pano.fov = 0.95;
+      await abrirVisor(i);
+      document.querySelectorAll(".entrando").forEach(x => x.classList.remove("entrando"));
+      await cortina(false);
+      await pano.animar({ fov: 1.45 }, 1300);                // pequeño acercamiento de entrada
+      pano.quieto = false;
+    } finally { ocupado = false; $("visorPuntos").classList.remove("oculto"); dibujarPuntos(); }
+  }
+  async function salir() {
+    if (!TRANS) return cerrarVisor();
+    await cortina(true); cerrarVisor(); await cortina(false);
+  }
+
+  // Plano que se "dibuja" con un barrido de luz y puntos que se encienden
+  function revelar(caja) {
+    if (!TRANS) return;
+    caja.classList.remove("revela"); void caja.offsetWidth; caja.classList.add("revela");
+    caja.querySelectorAll(".punto").forEach((p, k) => p.style.animationDelay = (1.15 + k * .12) + "s");
+  }
+  if (niveles.length) {
+    const obs = new IntersectionObserver(es => { if (es[0].isIntersecting) { obs.disconnect(); const c = $("plantaLienzo").firstChild; if (c) revelar(c); } }, { threshold: .35 });
+    obs.observe($("plantas"));
+    const btn = $("btnRecorrer");
+    btn.onclick = async ev => {
+      ev.preventDefault(); if (!TRANS) return $("plantas").scrollIntoView();
+      await cortina(true);
+      document.documentElement.style.scrollBehavior = "auto"; $("plantas").scrollIntoView(); document.documentElement.style.scrollBehavior = "";
+      const c = $("plantaLienzo").firstChild; await cortina(false); if (c) revelar(c);
+    };
+  }
 
   /* ---------- EXTERIOR ---------- */
   const F = P.fachada || {};
@@ -114,7 +198,7 @@
   }
   (P.galeria || []).forEach(src => {
     const d = el("div"); d.style.backgroundImage = `url("${src}")`;
-    d.onclick = () => { actual = -2; visor.classList.add("abierto"); $("visorNombre").textContent = P.nombre; $("visorNivel").textContent = "Galería"; $("visorTexto").textContent = ""; $("visorPista").textContent = ""; $("visorMini").innerHTML = ""; $("visorLista").innerHTML = ""; pano.cargar(src, false); };
+    d.onclick = () => { actual = -2; visor.classList.add("abierto"); $("visorNombre").textContent = P.nombre; $("visorNivel").textContent = "Galería"; $("visorTexto").textContent = ""; $("visorPista").textContent = ""; $("visorMini").innerHTML = ""; $("visorLista").innerHTML = ""; $("visorPuntos").innerHTML = ""; pano.cargar(src, false); };
     $("galeria").appendChild(d);
   });
 

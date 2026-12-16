@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <!-- Sistema de diseño del sitio (se copia de atl-arquitectos/assets/css/atl.css al construir) -->
-<link rel="stylesheet" href="assets/css/atl.css?v=1797378413">
-<link rel="stylesheet" href="estilo.css?v=1797378413">
+<link rel="stylesheet" href="assets/css/atl.css?v=1797383909">
+<link rel="stylesheet" href="estilo.css?v=1797383909">
 </head>
 <body>
 <canvas id="threejs-bg" aria-hidden="true"></canvas>
@@ -181,8 +181,10 @@
     </footer>
 
 <!-- VISOR DE ESPACIOS (360° o imagen) -->
+<div class="cortina" id="cortina"></div>
 <div class="visor" id="visor" aria-hidden="true">
   <div class="visor-lienzo" id="visorLienzo"></div>
+  <div class="visor-puntos" id="visorPuntos"></div>
   <div class="visor-mini" id="visorMini"></div>
   <div class="visor-pie">
     <p class="cota" id="visorNivel"></p>
@@ -218,9 +220,9 @@
     addEventListener('scroll', glass); glass();
   })();
 </script>
-<script src="datos.js?v=1797378413"></script>
-<script src="pano.js?v=1797378413"></script>
-<script src="app.js?v=1797378413"></script>
+<script src="datos.js?v=1797383909"></script>
+<script src="pano.js?v=1797383909"></script>
+<script src="app.js?v=1797383909"></script>
 <script src="assets/js/threejs-bg.js"></script>
 <script src="assets/js/sound-system.js"></script>
 </body>

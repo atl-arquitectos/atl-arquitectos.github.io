@@ -35,7 +35,7 @@
   };
 
   Pano.prototype.cargar = function (url, esPano) {
-    this.yaw = 0; this.pitch = 0; this.zoom = 0;
+    this.yaw = this.yawInicial || 0; this.pitch = 0; this.zoom = 0; this.yawInicial = 0;
     return new Promise(res => {
       const img = new Image();
       img.onload = () => {
@@ -70,11 +70,40 @@
       gl.uniform1f(this.u.yaw, this.yaw); gl.uniform1f(this.u.pitch, this.pitch);
       gl.uniform1f(this.u.fov, this.fov); gl.uniform1f(this.u.asp, w / h);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (this.alDibujar) this.alDibujar();
     } else if (this.modo === "plano") {
       // "mirar alrededor" en una imagen fija = desplazar + zoom suave
       const z = 1.08 + (this.zoom || 0) * 0.12;
       this.plano.style.transform = `scale(${z}) translateX(${(-this.yaw * 8).toFixed(2)}%)`;
     }
+  };
+
+  /* Dónde cae en pantalla una dirección del panorama (lon/lat en radianes). */
+  Pano.prototype.proyectar = function (lon, lat) {
+    const W = this.caja.clientWidth, H = this.caja.clientHeight;
+    let x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = -Math.cos(lat) * Math.cos(lon);
+    const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
+    [x, z] = [x * cy - z * sy, x * sy + z * cy];
+    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+    [y, z] = [y * cp - z * sp, y * sp + z * cp];
+    if (z > -0.05) return null;
+    const k = Math.tan(this.fov / 2), a = W / H;
+    return [(x / -z / (k * a) + 1) / 2 * W, (1 - y / -z / k) / 2 * H];
+  };
+
+  /* Mueve la cámara con suavidad: animar({yaw, pitch, fov}, ms) → Promise */
+  Pano.prototype.animar = function (fin, ms) {
+    const ini = { yaw: this.yaw, pitch: this.pitch, fov: this.fov };
+    if (fin.yaw != null) { let d = fin.yaw - ini.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); fin = Object.assign({}, fin, { yaw: ini.yaw + d }); }
+    this.quieto = true; const t0 = performance.now();
+    return new Promise(res => {
+      const paso = ahora => {
+        const u = Math.min(1, (ahora - t0) / ms), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        for (const k in fin) this[k] = ini[k] + (fin[k] - ini[k]) * e;
+        this.dibujar(); u < 1 ? requestAnimationFrame(paso) : res();
+      };
+      requestAnimationFrame(paso);
+    });
   };
 
   Pano.prototype._bucle = function () {
