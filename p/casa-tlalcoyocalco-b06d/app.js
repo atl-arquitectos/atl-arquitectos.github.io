@@ -5,6 +5,7 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const REEL = new URLSearchParams(location.search).has("reel");
+  const medir = n => { if (!REEL && window.ATLmedir) window.ATLmedir(n); };   // visitas (GoatCounter), si está activo
   if (REEL) { document.body.classList.add("reel"); document.documentElement.style.scrollBehavior = "auto"; }
 
   document.title = `${P.nombre} — ${D.nombre}`;
@@ -55,6 +56,7 @@
     const k = Math.min(W / w, H / h); caja.style.width = w * k + "px"; caja.style.height = h * k + "px";
   }
   function verNivel(n, anim) {
+    if (nivelActivo && nivelActivo !== n) medir("nivel/" + n.indice);
     nivelActivo = n;
     const lienzo = $("plantaLienzo"); lienzo.innerHTML = "";
     const caja = plantaSVG(n, false); lienzo.appendChild(caja); ajustar(caja, lienzo); if (anim) revelar(caja);
@@ -86,6 +88,7 @@
     actual = i;
     visor.classList.add("abierto"); visor.setAttribute("aria-hidden", "false");
     $("visorNombre").textContent = e.nombre;
+    medir("espacio/" + e.id);
     const nv = niveles.find(n => n.indice === e.nivel);
     $("visorNivel").textContent = nv ? nv.nombre : "";
     $("visorTexto").textContent = e.texto || "";
@@ -199,7 +202,7 @@
   }
   (P.galeria || []).forEach(src => {
     const d = el("div"); d.style.backgroundImage = `url("${src}")`;
-    d.onclick = () => { actual = -2; visor.classList.add("abierto"); $("visorNombre").textContent = P.nombre; $("visorNivel").textContent = "Galería"; $("visorTexto").textContent = ""; $("visorPista").textContent = ""; $("visorMini").innerHTML = ""; $("visorLista").innerHTML = ""; $("visorPuntos").innerHTML = ""; pano.cargar(src, false); };
+    d.onclick = () => { medir("galeria"); actual = -2; visor.classList.add("abierto"); $("visorNombre").textContent = P.nombre; $("visorNivel").textContent = "Galería"; $("visorTexto").textContent = ""; $("visorPista").textContent = ""; $("visorMini").innerHTML = ""; $("visorLista").innerHTML = ""; $("visorPuntos").innerHTML = ""; pano.cargar(src, false); };
     $("galeria").appendChild(d);
   });
 
@@ -209,6 +212,7 @@
   (D.servicios || []).forEach(s => $("servicios").appendChild(el("li", "", esc(s))));
   const wa = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(`Hola, vi el proyecto ${P.nombre} y me gustaría cotizar el mío.`)}`;
   $("btnWa").href = wa;
+  $("contactoLineas").addEventListener("click", ev => { const a = ev.target.closest("a"); if (a) medir("contacto/" + (a.href.startsWith("https://wa.me") ? "whatsapp" : a.href.startsWith("mailto:") ? "correo" : "otro")); });
   $("contactoLineas").innerHTML = `<a href="${wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.whatsapp_texto)}</a><a href="mailto:${esc(D.correo)}">${esc(D.correo)}</a><a href="https://www.instagram.com/${esc(D.instagram)}/" target="_blank" rel="noopener">Instagram @${esc(D.instagram)}</a><a href="https://${esc(D.web)}" target="_blank" rel="noopener">${esc(D.web)}</a>`;
 
   /* ---------- PUNTOS LATERALES (igual que el sitio) ---------- */

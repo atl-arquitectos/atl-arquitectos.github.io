@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <!-- Sistema de diseño del sitio (se copia de atl-arquitectos/assets/css/atl.css al construir) -->
-<link rel="stylesheet" href="assets/css/atl.css?v=1797490200">
-<link rel="stylesheet" href="estilo.css?v=1797490200">
+<link rel="stylesheet" href="assets/css/atl.css?v=1797692221">
+<link rel="stylesheet" href="estilo.css?v=1797692221">
 </head>
 <body>
 <canvas id="threejs-bg" aria-hidden="true"></canvas>
@@ -220,10 +220,120 @@
     addEventListener('scroll', glass); glass();
   })();
 </script>
-<script src="datos.js?v=1797490200"></script>
-<script src="pano.js?v=1797490200"></script>
-<script src="app.js?v=1797490200"></script>
 <script src="assets/js/threejs-bg.js"></script>
 <script src="assets/js/sound-system.js"></script>
+<!-- ATL: acceso privado. armar.py lo pone antes de </body> al publicar con clave. -->
+<style>
+  body.bloqueada{overflow:hidden}
+  #acceso{position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 30%,#1a1720 0%,#080808 70%);color:#f2f2f2;font-family:Inter,sans-serif;
+    transition:opacity .6s ease}
+  #acceso.fuera{opacity:0;pointer-events:none}
+  #acceso form{width:min(380px,86vw);display:flex;flex-direction:column;gap:1.1rem}
+  #acceso img{width:84px;opacity:.9;margin-bottom:1.4rem}
+  #acceso .etq{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:#c4b5d4}
+  #acceso h1{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(2.2rem,7vw,3.2rem);
+    text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0}
+  #acceso p{margin:0;color:#9a9a9a;font-size:.85rem;line-height:1.55;font-weight:300}
+  #acceso input[type=password]{background:transparent;border:0;border-bottom:1px solid #444;color:#fff;
+    font:300 1.15rem Inter,sans-serif;padding:.7rem 0;outline:none;letter-spacing:.04em}
+  #acceso input[type=password]:focus{border-color:#c4b5d4}
+  #acceso label.rec{display:flex;gap:.55rem;align-items:center;font-size:.78rem;color:#8a8a8a;cursor:pointer}
+  #acceso label.rec input{accent-color:#c4b5d4}
+  #acceso button{margin-top:.4rem;background:#c4b5d4;color:#0a0a0a;border:0;padding:1rem 1.4rem;cursor:pointer;
+    font:600 .78rem Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;transition:background .3s}
+  #acceso button:hover,#acceso button:focus-visible{background:#fff;outline:none}
+  #acceso button:disabled{opacity:.5;cursor:wait}
+  #acceso .msj{min-height:1.2em;font-size:.8rem;color:#e0a3a3}
+  #acceso .msj.ok{color:#c4b5d4}
+  #acceso .barra{height:2px;background:#222;overflow:hidden}
+  #acceso .barra i{display:block;height:100%;width:0;background:#c4b5d4;transition:width .2s}
+  @media (prefers-reduced-motion:reduce){#acceso{transition:none}}
+</style>
+<div id="acceso" role="dialog" aria-modal="true" aria-labelledby="accesoTit">
+  <form id="accesoForm" autocomplete="on">
+    <img src="assets/img/atl-logo-white.png" alt="ATL Arquitectos">
+    <div class="etq">Proyecto privado</div>
+    <h1 id="accesoTit">Escribe tu clave</h1>
+    <p>Esta presentación es solo para ti. La clave viene en el mensaje que te enviamos.</p>
+    <input type="text" name="username" value="ATL" autocomplete="username" hidden>
+    <label for="accesoClave" class="etq" style="color:#8a8a8a">Clave</label>
+    <input type="password" id="accesoClave" autocomplete="current-password" required autofocus>
+    <label class="rec"><input type="checkbox" id="accesoRecordar" checked> Recordar en este dispositivo</label>
+    <button type="submit" id="accesoBtn">Entrar</button>
+    <div class="barra" aria-hidden="true"><i id="accesoBarra"></i></div>
+    <div class="msj" id="accesoMsj" role="status" aria-live="polite"></div>
+  </form>
+</div>
+<script>
+(function () {
+  const C = {"carpeta": "casa-tlalcoyocalco-b06d", "sal": "bYisgdGhqncL52GOjdqjbQ==", "iter": 600000, "v": "1797692221", "scripts": ["pano.js?v=1797692221", "app.js?v=1797692221"]};
+  const $ = id => document.getElementById(id);
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const txt = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const guardado = "atl-clave:" + C.carpeta;
+  document.body.classList.add("bloqueada");
+
+  async function llaveDe(clave) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(clave.trim()), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(C.sal), iterations: C.iter, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  }
+  async function abrir(llave, ruta) {
+    const r = await fetch(ruta + "?v=" + C.v); if (!r.ok) throw new Error("falta " + ruta);
+    const d = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, llave, d.slice(12));
+  }
+  function cargarScript(src) {
+    return new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.body.appendChild(s); });
+  }
+  async function entrar(llave, recordar) {
+    const btn = $("accesoBtn"), msj = $("accesoMsj"), barra = $("accesoBarra");
+    btn.disabled = true; msj.className = "msj ok"; msj.textContent = "Abriendo…";
+    let paquete;
+    try { paquete = JSON.parse(new TextDecoder().decode(await abrir(llave, "contenido.bin"))); }
+    catch (e) { btn.disabled = false; return false; }
+    if (recordar) try { localStorage.setItem(guardado, txt(await crypto.subtle.exportKey("raw", llave))); } catch (e) {}
+    const rutas = Object.keys(paquete.imagenes); let hechas = 0;
+    let datos = paquete.datos;
+    await Promise.all(rutas.map(async ruta => {
+      const bin = await abrir(llave, paquete.imagenes[ruta]);
+      const url = URL.createObjectURL(new Blob([bin], { type: "image/jpeg" }));
+      datos = datos.split('"' + ruta + '"').join('"' + url + '"');
+      barra.style.width = (++hechas / rutas.length * 100) + "%";
+      msj.textContent = `Abriendo… ${hechas} de ${rutas.length}`;
+    }));
+    (0, eval)(datos);
+    for (const s of C.scripts) await cargarScript(s);
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: location.pathname + "abierto", title: "Proyecto abierto" });
+    $("acceso").classList.add("fuera"); document.body.classList.remove("bloqueada");
+    setTimeout(() => $("acceso").remove(), 700);
+    return true;
+  }
+  $("accesoForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const msj = $("accesoMsj");
+    if (!(await entrar(await llaveDe($("accesoClave").value), $("accesoRecordar").checked))) {
+      msj.className = "msj"; msj.textContent = "La clave no es correcta. Revísala e inténtalo de nuevo.";
+      $("accesoClave").select();
+    }
+  });
+  (async () => {
+    // 1) enlace con la clave (#clave=…): la parte después de # no viaja al servidor
+    const h = new URLSearchParams(location.hash.slice(1)).get("clave");
+    if (h) { history.replaceState(null, "", location.pathname + location.search); if (await entrar(await llaveDe(h), true)) return; }
+    // 2) clave recordada en este dispositivo
+    const g = localStorage.getItem(guardado);
+    if (g) {
+      try {
+        const llave = await crypto.subtle.importKey("raw", b64(g), { name: "AES-GCM" }, true, ["decrypt"]);
+        if (await entrar(llave, true)) return;
+      } catch (e) {}
+      localStorage.removeItem(guardado);
+    }
+  })();
+})();
+</script>
+
 </body>
 </html>
