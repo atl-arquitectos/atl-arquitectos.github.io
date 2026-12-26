@@ -51,6 +51,11 @@ body {
     transition: all 0.12s ease;
 }
 
+/* Cursor personalizado: solo en escritorio (mouse/trackpad); se oculta en móvil y tableta */
+@media (pointer: coarse), (hover: none) {
+    .cursor, .cursor-ring { display: none !important; }
+}
+
 /* ── NAV ── */
 nav {
     position: fixed;

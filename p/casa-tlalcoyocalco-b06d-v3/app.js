@@ -225,25 +225,64 @@
   }
   if (H.vistas.length) {
     $("compara").remove(); $("vistas").hidden = false; $("extTitulo").textContent = "A cualquier hora del día";
-    let v = H.vistas[0];
-    const capas = [];                                   // dos capas para el fundido entre horas
-    const caja = $("vistaImg");
-    function mostrar() {
-      const src = v.horas[hora] || Object.values(v.horas)[0];
-      const n = el("div", "capa"); n.style.backgroundImage = `url("${src}")`; caja.appendChild(n);
-      requestAnimationFrame(() => n.classList.add("on"));
-      capas.push(n); while (capas.length > 2) capas.shift().remove();
-      const h = H.lista.find(x => x.id === hora);
-      $("vistaEt").innerHTML = `${esc(v.titulo)} <b>${esc(h ? h.nombre : "")}</b>`;
+    const caja = $("vistaImg"), rango = $("diaRango");
+    const aMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    const aReloj = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+    let v = null, paradas = [], capas = [], x = 0, anim = 0;
+    function pintar() {                                   // x continuo: mezcla las dos horas vecinas
+      const i = Math.min(Math.floor(x), paradas.length - 1), f = x - i;
+      capas.forEach((c, k) => c.style.opacity = k === i ? 1 : (k === i + 1 ? f : 0));
+      const a = paradas[i], b = paradas[Math.min(i + 1, paradas.length - 1)];
+      $("diaReloj").textContent = aReloj(aMin(a.hora) + (aMin(b.hora) - aMin(a.hora)) * f);
+      const cerca = paradas[Math.round(x)];
+      $("diaNombre").textContent = cerca.nombre;
+      rango.value = x;
+      rango.setAttribute("aria-valuetext", `${cerca.nombre}, ${cerca.hora}`);
+      const ultima = paradas.length - 1;
+      const noche = paradas[ultima].id === "noche" ? Math.max(0, Math.min(1, x - (ultima - 1))) : 0;
+      $("vistaDia").style.setProperty("--noche", noche.toFixed(3));
+      $("vistaDia").style.setProperty("--pos", (x / Math.max(1, paradas.length - 1) * 100).toFixed(2) + "%");
     }
-    const pintarHoras = () => botonesHora($("vistaHoras"), v.horas, mostrar);
-    H.vistas.forEach((x, k) => {
-      const t = el("button", k ? "" : "on", `<span>${esc(x.titulo)}</span>`);
-      t.style.backgroundImage = `url("${x.horas[H.lista[0].id] || Object.values(x.horas)[0]}")`;
-      t.onclick = () => { v = x; $("vistaTiras").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === t)); pintarHoras(); mostrar(); };
+    function irA(meta) {                                  // asentarse en una hora real
+      cancelAnimationFrame(anim);
+      const ini = x, t0 = performance.now(), dur = 420;
+      const paso = t => { const u = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - u, 3); x = ini + (meta - ini) * e; pintar(); if (u < 1) anim = requestAnimationFrame(paso); else { hora = paradas[meta].id; medir("hora/" + hora); } };
+      anim = requestAnimationFrame(paso);
+    }
+    function elegirVista(nueva) {
+      v = nueva;
+      paradas = H.lista.filter(h => v.horas[h.id]);
+      capas.forEach(c => c.remove());
+      capas = paradas.map(h => { const c = el("div", "capa"); c.style.backgroundImage = `url("${v.horas[h.id]}")`; caja.insertBefore(c, $("vistaDia")); return c; });
+      rango.max = paradas.length - 1;
+      const marcas = $("diaMarcas"); marcas.innerHTML = "";
+      paradas.forEach((h, k) => {
+        const b = el("button", "", `<span>${esc(h.nombre)}</span><small>${esc(h.hora)}</small>`);
+        b.style.left = (k / Math.max(1, paradas.length - 1) * 100) + "%";
+        b.onclick = () => irA(k);
+        marcas.appendChild(b);
+      });
+      $("vistaDia").style.setProperty("--cielo", `linear-gradient(90deg, ${paradas.map((h, k) => `${h.cielo} ${(k / Math.max(1, paradas.length - 1) * 100).toFixed(1)}%`).join(", ")})`);
+      $("vistaDia").hidden = paradas.length < 2;
+      const k = Math.max(0, paradas.findIndex(h => h.id === hora));
+      x = k; pintar();
+      $("vistaEt").textContent = v.titulo;
+    }
+    rango.addEventListener("input", () => { cancelAnimationFrame(anim); x = parseFloat(rango.value); pintar(); });
+    rango.addEventListener("change", () => irA(Math.round(x)));
+    rango.addEventListener("pointerup", () => irA(Math.round(x)));
+    rango.addEventListener("keydown", e => {
+      const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (d) { e.preventDefault(); irA(Math.max(0, Math.min(paradas.length - 1, Math.round(x) + d))); }
+      if (e.key === "Home" || e.key === "End") { e.preventDefault(); irA(e.key === "Home" ? 0 : paradas.length - 1); }
+    });
+    H.vistas.forEach((y, k) => {
+      const t = el("button", k ? "" : "on", `<span>${esc(y.titulo)}</span>`);
+      t.style.backgroundImage = `url("${y.horas[H.lista[0].id] || Object.values(y.horas)[0]}")`;
+      t.onclick = () => { $("vistaTiras").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === t)); elegirVista(y); };
       $("vistaTiras").appendChild(t);
     });
-    pintarHoras(); mostrar();
+    elegirVista(H.vistas[0]);
   }
   (P.galeria || []).forEach(src => {
     const d = el("div"); d.style.backgroundImage = `url("${src}")`;

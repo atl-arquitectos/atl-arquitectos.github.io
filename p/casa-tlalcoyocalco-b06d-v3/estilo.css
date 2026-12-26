@@ -239,3 +239,40 @@ body.reel .cursor,body.reel .cursor-ring,body.reel .atl-sound-btn,body.reel .sec
   .corto-mini{right:1rem;top:5rem;bottom:auto;padding:.5rem}
   .visor-horas{top:4.4rem;width:max-content;max-width:94vw;justify-content:center}
 }
+
+/* ---------- deslizador del día (vistas exteriores) ---------- */
+.vista-img .capa{transition:none}
+.dia{position:absolute;left:1.2rem;right:1.2rem;bottom:1.1rem;z-index:3;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:1.6rem;
+  padding:.9rem 1.3rem 1.25rem;border-radius:12px;background:rgba(14,14,18,.42);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.1)}
+.dia[hidden]{display:none}
+.dia-lectura{display:flex;flex-direction:column;line-height:1;min-width:5.6rem}
+.dia-reloj{font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:2.6rem;letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}
+.dia-nombre{font-size:.82rem;color:rgba(255,255,255,.72);margin-top:.35rem}
+.dia-pista{position:relative;padding-bottom:1.9rem}
+.dia-pista input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;position:relative;z-index:2}
+.dia-pista::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;border-radius:6px;background:var(--cielo);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dia-pista input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, hsl(calc(45 + 180*var(--noche,0)) 90% calc(80% - 8%*var(--noche,0))) 55%, transparent 58%);
+  box-shadow:0 0 0 3px rgba(255,255,255,.9), 0 0 calc(22px - 16px*var(--noche,0)) rgba(255,214,140,calc(.9 - .8*var(--noche,0))), inset calc(-7px*var(--noche,0)) 0 0 rgba(20,28,60,calc(.85*var(--noche,0)))}
+.dia-pista input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:hsl(calc(45 + 180*var(--noche,0)) 90% 78%);
+  box-shadow:0 0 0 3px rgba(255,255,255,.9), 0 0 18px rgba(255,214,140,calc(.9 - .8*var(--noche,0)))}
+.dia-pista input:focus-visible{outline:none}
+.dia-pista input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--lilac,#a082ff)}
+.dia-marcas{position:absolute;left:12px;right:12px;top:30px;height:1.6rem}
+.dia-marcas button{all:unset;cursor:pointer;position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.1rem;
+  font-size:.72rem;color:rgba(255,255,255,.62);white-space:nowrap;transition:color .2s}
+.dia-marcas button:hover,.dia-marcas button:focus-visible{color:#fff}
+.dia-marcas button:focus-visible{outline:2px solid var(--lilac,#a082ff);outline-offset:3px;border-radius:3px}
+.dia-marcas small{font-size:.62rem;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+.dia-marcas button:first-child{transform:none;align-items:flex-start;left:-12px!important}
+.dia-marcas button:last-child{transform:translateX(-100%);align-items:flex-end;left:calc(100% + 12px)!important}
+.vista-et{font-size:.82rem;letter-spacing:.02em;color:rgba(255,255,255,.7)}
+@media (max-width:720px){
+  .dia{left:.6rem;right:.6rem;bottom:.6rem;grid-template-columns:1fr;gap:.4rem;padding:.7rem .9rem 1rem}
+  .dia-lectura{flex-direction:row;align-items:baseline;gap:.6rem}
+  .dia-reloj{font-size:1.8rem}
+  .dia-marcas small{display:none}
+  .vista-img{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){.vista-img .capa{transition:none}}

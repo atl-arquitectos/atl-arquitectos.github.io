@@ -93,10 +93,14 @@
   }
   function paso() {
     pendiente = false;
-    actual += (meta - actual) * 0.2;
+    actual += (meta - actual) * 0.12;                  // sigue al scroll con inercia suave
     if (Math.abs(meta - actual) < 0.02) actual = meta;
-    const [a, b, m] = cuadroEn(actual);
-    const ka = cercano(a), kb = b == null ? -1 : cercano(b);
+    let [a, b, m] = cuadroEn(actual);
+    let ka = cercano(a), kb = b == null ? -1 : cercano(b);
+    if (b == null) {                                    // entre dos cuadros: mezcla el siguiente (movimiento continuo)
+      const k0 = Math.floor(a), fr = a - k0;
+      if (listo[k0] && k0 + 1 < N && listo[k0 + 1] && fr > 0.08) { ka = k0; kb = k0 + 1; m = Math.round(fr * 10) / 10; b = k0 + 1; }
+    }
     const clave = `${ka}|${kb}|${m.toFixed(2)}`;
     if (ka >= 0 && clave !== dibujado) {
       pintar(imgs[ka], 1);
@@ -104,7 +108,7 @@
       dibujado = clave;
     }
     textos(b != null && m > 0.5 ? b : a);
-    moverPunto(b != null && m > 0.5 ? b : a);
+    moverPunto(a);
     if (actual !== meta) pedir();
   }
   function alScroll() {
