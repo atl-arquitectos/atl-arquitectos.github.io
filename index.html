@@ -559,7 +559,12 @@
             color: rgba(255,255,255,0.35);
             letter-spacing: 0.1em;
             text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
+        .tec-item:hover .tec-sub { opacity: 1; transform: none; }
+        @media (hover: none) { .tec-sub { opacity: 1; transform: none; } }
 
         /* ── CIFRAS ── */
         #cifras {
