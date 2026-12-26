@@ -945,6 +945,11 @@ nav::before {
 }
 nav.scrolled::before { opacity: 0; }
 nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+    
+        /* Cursor personalizado: solo en escritorio (mouse/trackpad); se oculta en móvil y tableta */
+        @media (pointer: coarse), (hover: none) {
+            .cursor, .cursor-ring { display: none !important; }
+        }
     </style>
     <meta property="og:title" content="Proyectos | ATL arquitectos">
     <meta property="og:description" content="Estudio de arquitectura y diseño · Ciudad de México">

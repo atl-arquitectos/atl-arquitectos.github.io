@@ -1057,7 +1057,7 @@
         }
 
         /* Cursor personalizado: solo en dispositivos con puntero fino (mouse/trackpad) */
-        @media (pointer: coarse) {
+        @media (pointer: coarse), (hover: none) {
             .cursor, .cursor-ring { display: none !important; }
         }
 
