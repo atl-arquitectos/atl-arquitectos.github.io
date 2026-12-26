@@ -948,6 +948,22 @@
             to { opacity: 1; transform: translateX(0); }
         }
 
+        /* ── INTRO BAND (entre hero y cinta) ── */
+        .intro-band {
+            background: #080808;
+            padding: 3.5rem 2rem;
+            text-align: center;
+        }
+        .intro-band p {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+            font-weight: 200;
+            line-height: 1.9;
+            letter-spacing: 0.02em;
+            color: rgba(255,255,255,0.75);
+        }
+
         /* ── MARQUEE BAND ── */
         .marquee-band {
             overflow: hidden;
@@ -1296,6 +1312,8 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
     </section>
 
     <!-- MARQUEE BAND -->
+    <div class="intro-band"><p>Desarrollamos proyectos de arquitectura, diseño e ingeniería desde una perspectiva interdisciplinaria, integrando conocimiento técnico, innovación y responsabilidad con nuestro entorno.</p></div>
+
     <div class="marquee-band">
         <div class="marquee-track">
             <!-- repeated twice for seamless loop -->
