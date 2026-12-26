@@ -25,7 +25,8 @@
   }
 
   /* ---------- PORTADA ---------- */
-  $("portadaCeja").textContent = P.ubicacion || "Proyecto";
+  $("portadaCeja").textContent = P.ubicacion || "";
+  (P.ficha || []).forEach(([k, v]) => { $("cortoFicha").insertAdjacentHTML("beforeend", `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`); });
   $("titulo").textContent = P.nombre;
   $("lema").textContent = P.lema || "";
 
@@ -283,6 +284,17 @@
       $("vistaTiras").appendChild(t);
     });
     elegirVista(H.vistas[0]);
+  }
+  /* ---------- TÉCNICA ---------- */
+  const T = window.TECNICO;
+  if (T && (T.corte || (T.materiales || []).length)) {
+    $("tecnico").hidden = false;
+    if (T.corte) fetch(T.corte).then(r => r.text()).then(t => { $("corteSvg").innerHTML = t; }).catch(() => {});
+    (T.materiales || []).forEach((m, k) => {
+      $("materiales").insertAdjacentHTML("beforeend",
+        `<figure class="mat"><img src="${m.img}" alt="${esc(m.nombre)}" loading="lazy"><figcaption><span class="mat-ref">M${String(k + 1).padStart(2, "0")}</span>` +
+        `<b>${esc(m.nombre)}</b><span>${esc(m.uso)}</span>${m.archicad ? `<small>(${esc(m.archicad)})</small>` : ""}</figcaption></figure>`);
+    });
   }
   (P.galeria || []).forEach(src => {
     const d = el("div"); d.style.backgroundImage = `url("${src}")`;

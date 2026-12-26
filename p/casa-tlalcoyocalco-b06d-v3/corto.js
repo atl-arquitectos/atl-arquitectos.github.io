@@ -124,15 +124,29 @@
   /* ---------- títulos ---------- */
   const caps = (C.capitulos || []).slice().sort((p, q) => p.cuadro - q.cuadro);
   let mostrado = null;
+  // escenas: el título entra cuando la cámara llega y sale antes de seguir (cuadro … fin de cada capítulo)
+  const escenas = caps.filter(x => x.fin != null);
+  const FIN_INTRO = Math.max(18, LARGO * 0.05);
   function textos(k) {
-    $("cortoIntro").style.opacity = Math.max(0, 1 - actual / (LARGO * 0.06));
-    $("cortoIntro").style.transform = `translateY(calc(-50% - ${Math.min(60, actual * 0.8)}px))`;
-    let c = null;
-    for (const x of caps) if (k >= x.cuadro) c = x;
-    const sig = c ? caps[caps.indexOf(c) + 1] : null;
-    const visible = c && k > N * 0.08 && k < (sig ? sig.cuadro - 10 : N - 6);
+    const iv = Math.max(0, 1 - actual / FIN_INTRO);
+    for (const id of ["cortoIntro", "cortoFicha", "cortoBaja"]) $(id).style.opacity = iv;
+    $("cortoMini").style.opacity = iv > 0 ? Math.max(0, 1 - iv * 3) : "";      // el plano entra cuando se va la ficha
+    $("cortoIntro").style.transform = `translateY(${-Math.min(40, actual * 0.6)}px)`;
+    document.body.classList.toggle("en-portada", actual < LARGO - 4);
+    let c = null, visible = false;
+    if (escenas.length) {
+      c = escenas.find(x => k >= x.cuadro && k <= x.fin) || null;
+      visible = !!c && actual > FIN_INTRO * 0.9;
+    } else {
+      for (const x of caps) if (k >= x.cuadro) c = x;
+      const sig = c ? caps[caps.indexOf(c) + 1] : null;
+      visible = c && k > N * 0.08 && k < (sig ? sig.cuadro - 10 : N - 6);
+    }
     if (c && c !== mostrado) {
-      $("cortoNivel").textContent = c.nivel || ""; $("cortoNombre").textContent = c.nombre; mostrado = c;
+      const i = escenas.indexOf(c);
+      $("cortoNum").textContent = i >= 0 ? `${String(i + 1).padStart(2, "0")} / ${String(escenas.length).padStart(2, "0")}` : "";
+      $("cortoNivel").textContent = c.nivel || ""; $("cortoNombre").textContent = c.nombre; $("cortoTexto").textContent = c.texto || "";
+      mostrado = c;
       if (window.ATLmedir) window.ATLmedir("corto/" + c.nombre);
     }
     $("cortoCap").classList.toggle("on", !!visible);

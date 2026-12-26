@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <!-- Sistema de diseño del sitio (se copia de atl-arquitectos/assets/css/atl.css al construir) -->
-<link rel="stylesheet" href="assets/css/atl.css?v=1798308151">
-<link rel="stylesheet" href="estilo.css?v=1798308151">
+<link rel="stylesheet" href="assets/css/atl.css?v=1798312363">
+<link rel="stylesheet" href="estilo.css?v=1798312363">
 </head>
 <body>
 <canvas id="threejs-bg" aria-hidden="true"></canvas>
@@ -65,14 +65,16 @@
     <canvas id="cortoLienzo" aria-label="Recorrido por la casa"></canvas>
     <div class="corto-velo"></div>
     <div class="corto-intro" id="cortoIntro">
-      <div class="section-label" id="portadaCeja"></div>
       <h1 id="titulo"></h1>
-      <p id="lema"></p>
-      <p class="corto-baja" aria-hidden="true"><span>Recorrido</span><i></i></p>
+      <p class="corto-lugar" id="portadaCeja"></p>
+      <p class="corto-lema" id="lema"></p>
     </div>
+    <dl class="corto-ficha" id="cortoFicha"></dl>
+    <p class="corto-baja" id="cortoBaja" aria-hidden="true"><span>Recorrido</span><i></i></p>
     <div class="corto-cap" id="cortoCap">
-      <p class="cota" id="cortoNivel"></p>
+      <p class="corto-num"><span id="cortoNum"></span><span class="corto-nivel" id="cortoNivel"></span></p>
       <h2 id="cortoNombre"></h2>
+      <p class="corto-texto" id="cortoTexto"></p>
     </div>
     <div class="corto-mini" id="cortoMini"><div class="corto-mini-plano" id="cortoMiniPlano"></div><p id="cortoMiniNivel"></p></div>
     <a class="corto-saltar" href="#proyecto" id="cortoSaltar">Saltar recorrido</a>
@@ -116,7 +118,7 @@
 <section id="proyecto" class="bloque">
   <div class="caja dos-col">
     <div>
-      <div class="section-label">El proyecto</div>
+      <p class="capitulo"><span>01</span>El proyecto</p>
       <h2 id="proyTitulo"></h2>
       <p class="parrafo" id="proyTexto"></p>
       <div class="datos" id="datos"></div>
@@ -130,6 +132,7 @@
   <div class="planta-escena">
     <div class="planta-lienzo" id="plantaLienzo"></div>
     <div class="planta-pie">
+      <p class="capitulo"><span>02</span>Los espacios</p>
       <p class="cota" id="plantaCota"></p>
       <h2 id="plantaNombre"></h2>
       <p class="pista">Toca un punto para entrar al espacio.</p>
@@ -145,7 +148,7 @@
 <!-- EXTERIOR -->
 <section id="exterior" class="bloque">
   <div class="caja">
-    <div class="section-label">Exterior</div>
+    <p class="capitulo"><span>03</span>La luz</p>
     <h2 id="extTitulo">De día y de noche</h2>
     <div class="vistas" id="vistas" hidden>
       <div class="vista-img" id="vistaImg">
@@ -167,6 +170,23 @@
       <p class="c-et c-et-i">Día</p><p class="c-et c-et-d">Noche</p>
     </div>
     <div class="galeria" id="galeria"></div>
+  </div>
+</section>
+
+<!-- TÉCNICA: corte del modelo, niveles y materiales -->
+<section id="tecnico" class="bloque tecnico" hidden>
+  <div class="caja">
+    <p class="capitulo"><span>04</span>La construcción</p>
+    <div class="tec-cabeza">
+      <h2>Cómo está hecha</h2>
+      <p class="parrafo">Corte longitudinal desde la calle hasta el fondo del terreno, por la cochera, la terraza y la sala. Está generado del modelo de Archicad del proyecto, no dibujado aparte.</p>
+    </div>
+    <figure class="corte">
+      <div class="corte-lienzo" id="corteSvg"></div>
+      <figcaption>Corte A–A′. Cotas de nivel en metros sobre el acceso; áreas de cada espacio según las zonas del modelo.</figcaption>
+    </figure>
+    <div class="mat-cabeza"><h3>Materiales</h3><p>Muestras tomadas de los renders; entre paréntesis, la superficie con que está modelado en Archicad.</p></div>
+    <div class="materiales" id="materiales"></div>
   </div>
 </section>
 
@@ -247,10 +267,10 @@
     addEventListener('scroll', glass); glass();
   })();
 </script>
-<script src="datos.js?v=1798308151"></script>
-<script src="pano.js?v=1798308151"></script>
-<script src="app.js?v=1798308151"></script>
-<script src="corto.js?v=1798308151"></script>
+<script src="datos.js?v=1798312363"></script>
+<script src="pano.js?v=1798312363"></script>
+<script src="app.js?v=1798312363"></script>
+<script src="corto.js?v=1798312363"></script>
 <script src="assets/js/threejs-bg.js"></script>
 <script src="assets/js/sound-system.js"></script>
 </body>
