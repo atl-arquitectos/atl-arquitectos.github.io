@@ -511,6 +511,18 @@ footer {
     color: rgba(255,255,255,0.25);
     text-align: center;
 }
+
+.msi-grid.faq-grid { grid-template-columns: repeat(2, 1fr); }
+.msi-card.faq { position: relative; display: grid; align-items: center; text-align: left; padding: 1.8rem 1.6rem; min-height: 150px; cursor: default; outline: none; }
+.faq .faq-q, .faq .faq-a { grid-area: 1 / 1; transition: opacity .35s ease, transform .35s ease; }
+.faq .faq-q { font-family: var(--font-title); font-size: 1.05rem; font-weight: 500; letter-spacing: .04em; line-height: 1.35; color: var(--white); padding-right: 1.2rem; }
+.faq::after { content: '+'; position: absolute; top: .8rem; right: 1rem; font-size: 1rem; font-weight: 300; color: rgba(255,255,255,.3); transition: opacity .3s ease; }
+.faq .faq-a { font-size: .72rem; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.72); opacity: 0; transform: translateY(8px); }
+.faq:hover .faq-q, .faq:focus .faq-q, .faq.open .faq-q { opacity: 0; transform: translateY(-8px); }
+.faq:hover .faq-a, .faq:focus .faq-a, .faq.open .faq-a { opacity: 1; transform: none; }
+.faq:hover::after, .faq:focus::after, .faq.open::after { opacity: 0; }
+.msi-card.faq:hover, .msi-card.faq.open { background: #0f0f0f; }
+@media (max-width: 480px) { .msi-grid.faq-grid { grid-template-columns: 1fr; } .msi-card.faq { padding: 1.5rem 1.2rem; min-height: 130px; } }
 @media (max-width: 900px) {
     #financiamiento { padding: 5rem 2rem; }
     .financia-row { grid-template-columns: 1fr; gap: 3rem; }

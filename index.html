@@ -803,6 +803,19 @@
             color: rgba(255,255,255,0.25);
             text-align: center;
         }
+
+        .msi-grid.faq-grid { grid-template-columns: repeat(2, 1fr); }
+        .msi-card.faq { position: relative; display: grid; align-items: center; text-align: left; padding: 1.8rem 1.6rem; min-height: 150px; cursor: default; outline: none; }
+        .faq .faq-q, .faq .faq-a { grid-area: 1 / 1; transition: opacity .35s ease, transform .35s ease; }
+        .faq .faq-q { font-family: var(--font-title); font-size: 1.05rem; font-weight: 500; letter-spacing: .04em; line-height: 1.35; color: var(--white); padding-right: 1.2rem; }
+        .faq::after { content: '+'; position: absolute; top: .8rem; right: 1rem; font-size: 1rem; font-weight: 300; color: rgba(255,255,255,.3); transition: opacity .3s ease; }
+        .faq .faq-a { font-size: .72rem; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.72); opacity: 0; transform: translateY(8px); }
+        .faq:hover .faq-q, .faq:focus .faq-q, .faq.open .faq-q { opacity: 0; transform: translateY(-8px); }
+        .faq:hover .faq-a, .faq:focus .faq-a, .faq.open .faq-a { opacity: 1; transform: none; }
+        .faq:hover::after, .faq:focus::after, .faq.open::after { opacity: 0; }
+        .msi-card.faq:hover, .msi-card.faq.open { background: #0f0f0f; }
+        @media (max-width: 480px) { .msi-grid.faq-grid { grid-template-columns: 1fr; } .msi-card.faq { padding: 1.5rem 1.2rem; min-height: 130px; } }
+        
         @media (max-width: 900px) {
             #financiamiento { padding: 5rem 2rem; }
             .financia-row { grid-template-columns: 1fr; gap: 3rem; }
@@ -1587,30 +1600,30 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
                 <a href="contacto.html" class="btn-primary">Cotiza tu proyecto →</a>
             </div>
             <div>
-                <div class="msi-grid">
-                    <div class="msi-card">
-                        <span class="msi-num">3</span>
-                        <span class="msi-label">Meses sin<br>intereses</span>
+                <div class="msi-grid faq-grid">
+                    <div class="msi-card faq" tabindex="0">
+                        <span class="faq-q">¿Qué facilidades de pago ofrecen?</span>
+                        <span class="faq-a">Contamos con alternativas de pago a meses sin intereses con tarjetas de crédito. Los plazos disponibles dependen del tipo de servicio y del monto de contratación.</span>
                     </div>
-                    <div class="msi-card">
-                        <span class="msi-num">6</span>
-                        <span class="msi-label">Meses sin<br>intereses</span>
+                    <div class="msi-card faq" tabindex="0">
+                        <span class="faq-q">¿Los meses sin intereses aplican para todos los servicios?</span>
+                        <span class="faq-a">Las condiciones se determinan de acuerdo con el alcance y monto de cada proyecto.</span>
                     </div>
-                    <div class="msi-card">
-                        <span class="msi-num">9</span>
-                        <span class="msi-label">Meses sin<br>intereses</span>
+                    <div class="msi-card faq" tabindex="0">
+                        <span class="faq-q">¿Cuáles son los plazos disponibles?</span>
+                        <span class="faq-a">Para servicios de arquitectura e ingeniería contamos con opciones de 3 y 6 meses; mientras que para proyectos de construcción pueden existir alternativas de 9 y 12 meses, sujetas a condiciones de contratación.</span>
                     </div>
-                    <div class="msi-card">
-                        <span class="msi-num">12</span>
-                        <span class="msi-label">Meses sin<br>intereses</span>
+                    <div class="msi-card faq" tabindex="0">
+                        <span class="faq-q">¿Existe un monto mínimo de contratación?</span>
+                        <span class="faq-a">Los plazos disponibles pueden variar dependiendo del importe del proyecto. Te proporcionaremos las alternativas aplicables al momento de elaborar tu cotización.</span>
                     </div>
-                    <div class="msi-card">
-                        <span class="msi-num">18</span>
-                        <span class="msi-label">Meses sin<br>intereses</span>
+                    <div class="msi-card faq" tabindex="0">
+                        <span class="faq-q">¿Puedo financiar un proyecto de construcción?</span>
+                        <span class="faq-a">Sí. Contamos con alternativas de financiamiento para determinados proyectos de construcción, sujetas al presupuesto, alcance y condiciones de contratación.</span>
                     </div>
-                    <div class="msi-card">
-                        <span class="msi-num">24</span>
-                        <span class="msi-label">Meses sin<br>intereses</span>
+                    <div class="msi-card faq" tabindex="0">
+                        <span class="faq-q">¿Cómo puedo conocer las opciones para mi proyecto?</span>
+                        <span class="faq-a">Puedes solicitar una cotización a través de nuestro formulario de contacto o comunicarte directamente con nuestro equipo. Te orientaremos sobre las alternativas disponibles.</span>
                     </div>
                 </div>
                 <p class="msi-note"><em>El plazo disponible depende del monto de tu proyecto.</em></p>
@@ -1806,5 +1819,14 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
     <script src="assets/js/threejs-bg.js"></script>
     <script src="assets/js/sound-system.js"></script>
 <script src="assets/js/analytics.js?v=1"></script>
+<script>
+document.querySelectorAll('.msi-card.faq').forEach(function(c){
+    c.addEventListener('click',function(){
+        var was=c.classList.contains('open');
+        document.querySelectorAll('.msi-card.faq.open').forEach(function(o){o.classList.remove('open');});
+        if(!was)c.classList.add('open');
+    });
+});
+</script>
 </body>
 </html>
