@@ -948,23 +948,6 @@
             to { opacity: 1; transform: translateX(0); }
         }
 
-        /* ── INTRO BAND (entre hero y cinta) ── */
-        .intro-band {
-            background: #080808;
-            padding: 3.5rem 2rem;
-            text-align: center;
-        }
-        .intro-band p {
-            max-width: 900px;
-            margin: 0 auto;
-            font-size: clamp(0.75rem, 1.5vw, 1rem);
-            font-weight: 300;
-            letter-spacing: 0.12em;
-            color: rgba(255,255,255,0.9);
-            line-height: 1.8;
-            will-change: opacity, transform;
-        }
-
         /* ── MARQUEE BAND ── */
         .marquee-band {
             overflow: hidden;
@@ -1313,8 +1296,6 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
     </section>
 
     <!-- MARQUEE BAND -->
-    <div class="intro-band"><p id="introText">Desarrollamos proyectos de arquitectura, diseño e ingeniería desde una perspectiva interdisciplinaria, integrando conocimiento técnico, innovación y responsabilidad con nuestro entorno.</p></div>
-
     <div class="marquee-band">
         <div class="marquee-track">
             <!-- repeated twice for seamless loop -->
@@ -1734,25 +1715,6 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
         // ── SCROLL REVEAL ──
         // En móvil/touch, los tec-item del carrusel horizontal no son detectados
         // por IntersectionObserver (están fuera del viewport en X). Los marcamos visibles de inmediato.
-        // ── Texto intro: aparece al entrar y se desvanece al salir (igual que el texto del hero) ──
-        (function(){
-            const p = document.getElementById('introText');
-            if (!p) return;
-            function upd(){
-                const r = p.getBoundingClientRect(), vh = window.innerHeight;
-                const c = (r.top + r.height/2) / vh;          // 0 arriba, 1 abajo
-                let o = 1;
-                if (c > 0.72) o = 1 - (c - 0.72) / 0.2;        // entrando
-                else if (c < 0.3) o = c / 0.3;                  // saliendo
-                o = Math.max(0, Math.min(1, o));
-                p.style.opacity = o;
-                p.style.transform = 'translateY(' + ((1 - o) * (c > 0.5 ? 24 : -18)) + 'px)';
-            }
-            window.addEventListener('scroll', upd, {passive:true});
-            window.addEventListener('resize', upd);
-            upd();
-        })();
-
         const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
         if (isTouchDevice) {
             document.querySelectorAll('.tec-item').forEach(el => el.classList.add('visible'));
