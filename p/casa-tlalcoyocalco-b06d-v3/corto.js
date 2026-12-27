@@ -81,8 +81,16 @@
 
   /* ---------- dibujar ---------- */
   const cv = $("cortoLienzo"), cx = cv.getContext("2d");
-  function medir() { const q = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * q; cv.height = innerHeight * q; dibujado = ""; pedir(); }
+  // el lienzo toma el tamaño de su propia caja (100svh), no el de la ventana: en el celular la barra de direcciones
+  // se esconde al bajar, la ventana crece y la imagen se veía aplastada (más ancha)
+  function medir() {
+    const q = Math.min(devicePixelRatio || 1, 1.5), r = cv.getBoundingClientRect();
+    const w = Math.round(r.width * q), h = Math.round(r.height * q);
+    if (w === cv.width && h === cv.height) return;
+    cv.width = w; cv.height = h; dibujado = ""; pedir();
+  }
   addEventListener("resize", medir);
+  if (window.ResizeObserver) new ResizeObserver(medir).observe(cv);
   let actual = 0, meta = 0, dibujado = "", pendiente = false;
   function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(paso); } }
   function pintar(im, alfa) {
