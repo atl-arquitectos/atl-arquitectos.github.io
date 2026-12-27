@@ -303,10 +303,13 @@
   });
 
   /* ---------- NOSOTROS / CONTACTO ---------- */
-  $("nosTitulo").textContent = D.nosotros_titulo; $("nosTexto").textContent = D.nosotros_texto; $("frase").textContent = `“${D.frase}”`;
-  if (D.nosotros_foto) $("nosFoto").style.backgroundImage = `url("${D.nosotros_foto}")`; else $("nosFoto").innerHTML = '<img src="assets/img/atl-logo-white.png" alt="ATL arquitectos">';
-  (D.servicios || []).forEach(s => $("servicios").appendChild(el("li", "", esc(s))));
-  const wa = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(`Hola, vi el proyecto ${P.nombre} y me gustaría cotizar el mío.`)}`;
+  $("nosTitulo").textContent = D.nosotros_titulo; $("nosTexto").textContent = D.frase ? `“${D.frase}”` : "";
+  $("cierreNombre").textContent = P.nombre;
+  $("cierreVer").textContent = [P.version, P.ubicacion].filter(Boolean).join("  ·  ");
+  const noche = ((window.HORAS || {}).vistas || []).map(v => v.horas && v.horas.noche).find(Boolean);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $("contacto").classList.add("visto"); o.disconnect(); } }, { threshold: .3 }).observe($("contacto"));
+  $("cierreFondo").style.backgroundImage = `url("${noche || P.portada}")`;
+  const wa = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(`Hola, ya vi la presentación de ${P.nombre}${P.version ? " (" + P.version + ")" : ""}. Mis comentarios:`)}`;
   $("btnWa").href = wa;
   $("contactoLineas").addEventListener("click", ev => { const a = ev.target.closest("a"); if (a) medir("contacto/" + (a.href.startsWith("https://wa.me") ? "whatsapp" : a.href.startsWith("mailto:") ? "correo" : "otro")); });
   $("contactoLineas").innerHTML = `<a href="${wa}" target="_blank" rel="noopener">WhatsApp ${esc(D.whatsapp_texto)}</a><a href="mailto:${esc(D.correo)}">${esc(D.correo)}</a><a href="https://www.instagram.com/${esc(D.instagram)}/" target="_blank" rel="noopener">Instagram @${esc(D.instagram)}</a><a href="https://${esc(D.web)}" target="_blank" rel="noopener">${esc(D.web)}</a>`;

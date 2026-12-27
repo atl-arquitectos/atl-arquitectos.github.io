@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <!-- Sistema de diseño del sitio (se copia de atl-arquitectos/assets/css/atl.css al construir) -->
-<link rel="stylesheet" href="assets/css/atl.css?v=1798312363">
-<link rel="stylesheet" href="estilo.css?v=1798312363">
+<link rel="stylesheet" href="assets/css/atl.css?v=1798350598">
+<link rel="stylesheet" href="estilo.css?v=1798350598">
 </head>
 <body>
 <canvas id="threejs-bg" aria-hidden="true"></canvas>
@@ -190,30 +190,20 @@
   </div>
 </section>
 
-<!-- NOSOTROS -->
-<section id="nosotros" class="bloque">
-  <div class="caja dos-col">
-    <div class="nos-foto" id="nosFoto"></div>
-    <div>
-      <div class="section-label">Quiénes somos</div>
-      <h2 id="nosTitulo"></h2>
-      <p class="parrafo" id="nosTexto"></p>
-      <blockquote id="frase"></blockquote>
-      <ul class="servicios" id="servicios"></ul>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section id="contacto" class="bloque">
-  <div class="caja centro">
-    <div class="section-label">Tu proyecto</div>
-    <h2>¿Tienes un proyecto en mente?</h2>
-    <p class="parrafo">Cuéntanos tu idea y la convertimos en un diseño hecho a tu medida.</p>
-    <a class="btn-primary" id="btnWa" target="_blank" rel="noopener">Cotiza tu proyecto</a>
+<!-- CIERRE: regreso a la calle, la misma fachada de la portada pero de noche -->
+<section id="contacto" class="cierre">
+  <div class="cierre-fondo" id="cierreFondo"></div>
+  <div class="cierre-txt">
+    <p class="capitulo"><span>05</span>Lo que sigue</p>
+    <h2 id="cierreNombre"></h2>
+    <p class="cierre-ver" id="cierreVer"></p>
+    <p class="cierre-frase">Lo que sigue lo definimos juntos.</p>
+    <a class="cierre-btn" id="btnWa" target="_blank" rel="noopener">Enviar comentarios sobre la propuesta</a>
     <p class="contacto-lineas" id="contactoLineas"></p>
   </div>
 </section>
+<!-- NOSOTROS: una línea antes del pie -->
+<section id="nosotros" class="nos-linea"><p><b id="nosTitulo"></b> <span id="nosTexto"></span></p></section>
 
 <footer>
         <a href="https://www.atl-arquitectos.com/index.html" class="footer-logo">ATL<span>arquitectos</span></a>
@@ -267,10 +257,10 @@
     addEventListener('scroll', glass); glass();
   })();
 </script>
-<script src="datos.js?v=1798312363"></script>
-<script src="pano.js?v=1798312363"></script>
-<script src="app.js?v=1798312363"></script>
-<script src="corto.js?v=1798312363"></script>
+<script src="datos.js?v=1798350598"></script>
+<script src="pano.js?v=1798350598"></script>
+<script src="app.js?v=1798350598"></script>
+<script src="corto.js?v=1798350598"></script>
 <script src="assets/js/threejs-bg.js"></script>
 <script src="assets/js/sound-system.js"></script>
 </body>
