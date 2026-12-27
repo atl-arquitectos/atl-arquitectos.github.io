@@ -382,3 +382,11 @@ body.en-portada .section-dots{opacity:.35}
 @media (max-width:820px){.cierre-txt{padding:0 1.4rem 6rem}.cierre .contacto-lineas{flex-direction:column;gap:.5rem}}
 .cierre .contacto-lineas{text-transform:none;letter-spacing:.02em;font-size:.75rem}
 .cierre-txt h2{text-transform:none!important;letter-spacing:0!important}
+/* textos de la portada y de las escenas: en el tercio inferior, no pegados al borde */
+@media (min-width:821px){
+  .corto-intro,.corto-cap{bottom:clamp(6rem,17vh,11rem)}
+  .corto-ficha{bottom:clamp(6rem,17vh,11rem)}
+}
+@media (max-width:820px){
+  .corto-intro{bottom:13.5rem}.corto-ficha{bottom:6.5rem}.corto-cap{bottom:8rem}
+}
