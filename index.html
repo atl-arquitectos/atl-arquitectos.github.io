@@ -678,72 +678,6 @@
         }
 
         /* ── PREVIEW PROYECTOS ── */
-        /* ── ATL LIBRARY BANNER ── */
-        #library-banner {
-            padding: 8rem 5rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .library-row {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            align-items: center;
-            gap: 4rem;
-        }
-        .library-title {
-            font-family: var(--font-title);
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            font-weight: 300;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            line-height: 1;
-            margin-bottom: 1.5rem;
-        }
-        .library-title strong { font-weight: 600; color: var(--lilac); }
-        .library-desc {
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: rgba(255,255,255,0.45);
-            max-width: 500px;
-            line-height: 1.9;
-            margin-bottom: 2rem;
-        }
-        .library-tags {
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-        .library-tag {
-            font-size: 0.5rem;
-            font-weight: 300;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.3);
-            border: 1px solid rgba(255,255,255,0.08);
-            padding: 0.3rem 0.8rem;
-        }
-        .library-cta {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.2rem;
-            flex-shrink: 0;
-        }
-        .library-badge {
-            font-size: 0.45rem;
-            font-weight: 300;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--lilac);
-            border: 1px solid rgba(196,181,212,0.3);
-            padding: 0.25rem 0.8rem;
-        }
-        @media (max-width: 900px) {
-            #library-banner { padding: 5rem 2rem; }
-            .library-row { grid-template-columns: 1fr; gap: 2.5rem; }
-            .library-cta { align-items: flex-start; }
-        }
 
         /* ── FINANCIAMIENTO / MSI ── */
         #financiamiento {
@@ -957,7 +891,7 @@
         }
 
         /* Secciones semi-transparentes para que se vea el 3D */
-        #quienes, #especialidades, #cifras, #tecnologia, #filosofia, #library-banner, #financiamiento, #preview, footer {
+        #quienes, #especialidades, #cifras, #tecnologia, #filosofia, #financiamiento, #preview, footer {
             background: rgba(8, 8, 8, 0.78) !important;
         }
 
@@ -1440,7 +1374,7 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
                 <div class="cifra-label">Proyectos realizados</div>
             </div>
             <div class="cifra">
-                <div class="cifra-num">4</div>
+                <div class="cifra-num">6</div>
                 <div class="cifra-label">Especialidades</div>
             </div>
             <div class="cifra">
@@ -1573,32 +1507,6 @@ nav .nav-links a, nav .nav-logo, nav .nav-social a { text-shadow: 0 1px 8px rgba
                         <span>Comercial</span>
                     </div>
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ATL LIBRARY -->
-    <section id="library-banner">
-        <div class="section-label">Biblioteca ArchiCAD</div>
-        <div class="library-row">
-            <div>
-                <h2 class="library-title">ATL<br><strong>Library</strong></h2>
-                <p class="library-desc">
-                    Objetos para ArchiCAD creados desde la práctica profesional. Empezamos con
-                    MEP eléctrico: packs gratuitos con tu correo y packs Pro a precio bajo,
-                    pensados para trabajar en proyectos reales.
-                </p>
-                <div class="library-tags">
-                    <span class="library-tag">ArchiCAD 29</span>
-                    <span class="library-tag">MEP eléctrico</span>
-                    <span class="library-tag">Gratis con correo</span>
-                    <span class="library-tag">Packs hasta 5 USD</span>
-                </div>
-            </div>
-            <div class="library-cta">
-                <span class="library-badge">Próximamente</span>
-                <a href="library.html" class="btn-primary">Conocer ATL Library →</a>
-                <a href="library.html#free" class="btn-secondary" style="padding:0.8rem 2rem;">Pack gratis</a>
             </div>
         </div>
     </section>
