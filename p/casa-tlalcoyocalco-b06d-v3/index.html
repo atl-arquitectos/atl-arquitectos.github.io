@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;600&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <!-- Sistema de diseño del sitio (se copia de atl-arquitectos/assets/css/atl.css al construir) -->
-<link rel="stylesheet" href="assets/css/atl.css?v=1798372424">
-<link rel="stylesheet" href="estilo.css?v=1798372424">
+<link rel="stylesheet" href="assets/css/atl.css?v=1798384112">
+<link rel="stylesheet" href="estilo.css?v=1798384112">
 </head>
 <body>
 <canvas id="threejs-bg" aria-hidden="true"></canvas>
@@ -65,11 +65,14 @@
     <canvas id="cortoLienzo" aria-label="Recorrido por la casa"></canvas>
     <div class="corto-velo"></div>
     <div class="corto-intro" id="cortoIntro">
+      <p class="proy-num" id="portadaNum"></p>
       <h1 id="titulo"></h1>
       <p class="corto-lugar" id="portadaCeja"></p>
-      <p class="corto-lema" id="lema"></p>
+      <div class="proy-divider"></div>
+      <dl class="corto-ficha" id="cortoFicha"></dl>
+      <p class="proy-tech">Archicad BIM · Recorrido en Unreal Engine</p>
     </div>
-    <dl class="corto-ficha" id="cortoFicha"></dl>
+    <div class="corto-esquina" id="cortoEsquina"><p class="proy-code" id="esquinaCodigo"></p><p class="proy-coords" id="esquinaCoords"></p></div>
     <p class="corto-baja" id="cortoBaja" aria-hidden="true"><span>Recorrido</span><i></i></p>
     <div class="corto-cap" id="cortoCap">
       <p class="corto-num"><span id="cortoNum"></span><span class="corto-nivel" id="cortoNivel"></span></p>
@@ -257,10 +260,10 @@
     addEventListener('scroll', glass); glass();
   })();
 </script>
-<script src="datos.js?v=1798372424"></script>
-<script src="pano.js?v=1798372424"></script>
-<script src="app.js?v=1798372424"></script>
-<script src="corto.js?v=1798372424"></script>
+<script src="datos.js?v=1798384112"></script>
+<script src="pano.js?v=1798384112"></script>
+<script src="app.js?v=1798384112"></script>
+<script src="corto.js?v=1798384112"></script>
 <script src="assets/js/threejs-bg.js"></script>
 <script src="assets/js/sound-system.js"></script>
 </body>

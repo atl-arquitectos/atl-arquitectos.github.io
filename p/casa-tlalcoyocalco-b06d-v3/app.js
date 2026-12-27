@@ -25,10 +25,16 @@
   }
 
   /* ---------- PORTADA ---------- */
+  // estilo de la página Proyectos del sitio: número, título en dos líneas, ficha en lista y datos en la esquina
   $("portadaCeja").textContent = P.ubicacion || "";
-  (P.ficha || []).forEach(([k, v]) => { $("cortoFicha").insertAdjacentHTML("beforeend", `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`); });
-  $("titulo").textContent = P.nombre;
-  $("lema").textContent = P.lema || "";
+  $("portadaNum").textContent = P.version || "Propuesta";
+  const coord = (P.ficha || []).find(([k]) => k === "Coordenadas");
+  (P.ficha || []).filter(([k]) => !["Coordenadas", "Altitud"].includes(k))
+    .forEach(([k, v]) => { $("cortoFicha").insertAdjacentHTML("beforeend", `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`); });
+  const pal = (P.nombre || "").split(" ");
+  $("titulo").innerHTML = pal.length > 1 ? `${esc(pal[0])}<br>${esc(pal.slice(1).join(" "))}` : esc(P.nombre || "");
+  $("esquinaCodigo").textContent = `ATL — ${P.tipo || "Residencial"}`;
+  $("esquinaCoords").textContent = coord ? coord[1].replace(/(\d+\.\d+)° N, (\d+\.\d+)° O/, "$1° N · $2° O") : "";
 
   /* ---------- EL PROYECTO ---------- */
   $("proyTitulo").textContent = P.titulo || P.nombre;

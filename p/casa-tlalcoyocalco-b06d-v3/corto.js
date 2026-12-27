@@ -129,7 +129,7 @@
   const FIN_INTRO = Math.max(18, LARGO * 0.05);
   function textos(k) {
     const iv = Math.max(0, 1 - actual / FIN_INTRO);
-    for (const id of ["cortoIntro", "cortoFicha", "cortoBaja"]) $(id).style.opacity = iv;
+    for (const id of ["cortoIntro", "cortoEsquina", "cortoBaja"]) $(id).style.opacity = iv;
     $("cortoMini").style.opacity = iv > 0 ? Math.max(0, 1 - iv * 3) : "";      // el plano entra cuando se va la ficha
     $("cortoIntro").style.transform = `translateY(${-Math.min(40, actual * 0.6)}px)`;
     document.body.classList.toggle("en-portada", actual < LARGO - 4);
